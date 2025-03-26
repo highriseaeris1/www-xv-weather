@@ -135,7 +135,7 @@ document.addEventListener('DOMContentLoaded', () => {
     // Tentang Tab
     aboutTabs.tentang.innerHTML = `
       <div class="about-section">
-        <h2>Weather App</h2>
+        <h2>Xv Weather</h2>
         <p>Aplikasi cuaca ini memberikan informasi cuaca terkini dan prakiraan cuaca untuk beberapa hari ke depan.  Aplikasi ini menggunakan data dari API cuaca OpenWeatherMap dan dilengkapi dengan ringkasan cuaca yang dihasilkan oleh AI untuk memberikan gambaran yang lebih komprehensif tentang kondisi cuaca.</p>
       </div>
     `;
