@@ -42,6 +42,7 @@
 ---------------------------------------------------------- */
 body {
   font-size: 1rem; /* 1rem = 16px berdasarkan :root font-size */
+  overflow-x: hidden;
 }
 
 /* ----------------------------------------------------------
@@ -1006,7 +1007,7 @@ input:focus {
 
 /* style-light.css and style-dark.css */
 .powered-by {
-  margin-top: 100px; /* Adjust vertical gap as needed */
+  margin-top: 240px; /* Adjust vertical gap as needed */
   text-align: center;
 }
 
@@ -1033,7 +1034,7 @@ input:focus {
 @media (max-width: 768px) {
   .logo-container {
     flex-direction: column; /* Stack logos vertically */
-    gap: 20px; /* Adjust spacing between stacked logos */
+    gap: 60px; /* Adjust spacing between stacked logos */
   }
 }
 
@@ -1047,6 +1048,8 @@ input:focus {
   box-sizing: border-box;
   overflow: hidden; /* Prevents scrolling within the landing section */
   height: 100vh; /* Ensures it takes full viewport height */
+  overflow-y: hidden;
+  overflow-x: hidden;
 }
 
 #landing-content {

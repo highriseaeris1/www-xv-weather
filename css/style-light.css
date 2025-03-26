@@ -49,6 +49,7 @@ body {
   min-height: 100vh;
   display: flex;
   flex-direction: column;
+  overflow-x: hidden;
 }
 
 /* Scrollbar Styles */
@@ -189,11 +190,12 @@ nav {
   justify-content: center;
   align-items: center;
   position: relative;
-  padding: 20px;
+  padding: 0px;
   box-sizing: border-box;
   overflow-y: hidden; /* This line disables vertical scrolling */
   height: 100vh; /* Ensure it takes full viewport height */
-
+  overflow-y: hidden;
+  overflow-x: hidden;
 }
 #landing-content {
   text-align: center;
@@ -1254,7 +1256,7 @@ nav {
 
 /* style-light.css and style-dark.css */
 .powered-by {
-  margin-top: 100px; /* Adjust vertical gap as needed */
+  margin-top: 240px; /* Adjust vertical gap as needed */
   text-align: center;
 }
 
@@ -1281,32 +1283,7 @@ nav {
 @media (max-width: 768px) {
   .logo-container {
     flex-direction: column; /* Stack logos vertically */
-    gap: 20px; /* Adjust spacing between stacked logos */
+    gap: 60px; /* Adjust spacing between stacked logos */
   }
 }
-
-#landing {
-  flex: 1;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  position: relative;
-  padding: 20px;
-  box-sizing: border-box;
-  overflow: hidden; /* Prevents scrolling within the landing section */
-  height: 100vh; /* Ensures it takes full viewport height */
-}
-
-#landing-content {
-  text-align: center;
-  transition: opacity 0.8s ease, filter 0.8s ease;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  max-height: 100%; /* Prevents content from overflowing */
-  gap: 10px;
-  margin: 0; /* Removed margin */
-  padding: 0; /* Removed padding */
-}
-
 
