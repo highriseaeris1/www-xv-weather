@@ -1,0 +1,1312 @@
+/* style-light.css */
+:root {
+  /* Base Colors & Styles */
+  --bg-color: #ffffff;
+  --text-color: #000000;
+  --nav-bg: #f8f8f8; /* Lighter navbar background */
+  --nav-border-color: #c0c0c0; /* Lighter navbar border */
+  --card-border-color: #c0c0c0; /* Lighter card border */
+  --placeholder-color: #aaa; /* Lighter placeholder color */
+  --input-border-color: #ccc; /* Lighter input border */
+  --hover-color: #e0e0e0; /* Lighter hover color */
+  --selected-card-bg: #f0f0f0; /* Lighter selected card background */
+  --active-forecast-card-bg: #f5f5f5; /* Lighter active forecast card background */
+  font-size: 16px;
+
+  /* Scrollbar Colors (Light Mode) */
+  --scrollbar-color: rgba(0, 0, 0, 0.2);
+  --scrollbar-thumb-color: rgba(0, 0, 0, 0.4);
+
+  /* Loading Window Colors */
+  --loading-bg: #ffffff;
+  --loading-text-color: var(--text-color);
+  --loading-border-color: #ddd;
+
+  /* Notification Window Colors */
+  --notification-bg: #fff; /* White background for notification */
+  --notification-text-color: var(--text-color);
+  --notification-button-bg: #f0f0f0;
+  --notification-button-hover-bg: #e0e0e0;
+  --notification-border-color: #ddd;
+
+  /* About Window Colors */
+  --about-bg: #ffffff;
+  --about-text-color: var(--text-color);
+  --about-border-color: #ddd;
+}
+
+body {
+  font-size: 1rem; /* 1rem = 16px */
+  margin: 0;
+  padding: 0;
+  font-family: 'Google Sans', sans-serif;
+  background-color: var(--bg-color);
+  color: var(--text-color);
+  transition: background-color 0.3s, color 0.3s;
+  overflow-y: auto;
+  overflow-x: hidden;
+  height: auto;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Scrollbar Styles */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background-color: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background-color: var(--scrollbar-thumb-color);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background-color: var(--scrollbar-color);
+}
+
+/* NAVBAR */
+nav {
+  height: 50px;
+  background: var(--nav-bg);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 20px;
+  border-bottom: 1px solid var(--nav-border-color);
+  flex-shrink: 0;
+  position: sticky; /*atau fixed*/
+  top: 0;
+  z-index: 1000; /* Pastikan di atas elemen lain */
+}
+
+#nav-title {
+  font-weight: bold;
+  font-size: 1.3rem;
+  margin: 0; /* Remove default margin */
+}
+
+.nav-link {
+  margin: 0 10px; /* Adjust margin for better spacing */
+  cursor: pointer;
+  transition: color 0.3s;
+}
+
+.nav-link:hover {
+  color: var(--hover-color);
+}
+
+#nav-left {
+  display: flex;
+  align-items: center; /* Vertically center items within #nav-left */
+  gap: 10px; /* Add spacing between button and title */
+}
+
+#nav-right {
+  display: flex;
+  align-items: center;
+}
+
+/* SIDEBAR */
+.sidebar {
+  position: fixed;
+  top: 50px; /* Match navbar height */
+  left: 0;
+  bottom: 0; /* Ini penting untuk mengisi sampai bawah */
+  width: 250px;
+  background-color: var(--nav-bg);
+  transform: translateX(-100%); /* Hidden initially */
+  transition: transform 0.3s ease-in-out;
+  overflow-y: auto; /* Ini penting untuk scroll */
+  z-index: 1002; /* Above other content */
+  border-right: 1px solid var(--nav-border-color);
+  box-shadow: 2px 0 5px rgba(0,0,0,0.5);
+  color: var(--text-color);
+}
+
+.sidebar.show {
+  transform: translateX(0);
+}
+
+#sidebar-content {
+  padding: 20px;
+}
+
+/* Sidebar Style Adjustments */
+#sidebar h2 {
+  font-weight: normal; /* Tidak bold */
+  font-size: 1rem; /* Ukuran standar */
+  text-align: left; /* Align ke kiri */
+}
+
+#sidebar p.search-history-instruction { /* Tambahkan class p */
+  color: #888; /* Sedikit lebih gelap */
+  font-size: 0.9rem;
+  margin-top: 5px;
+  text-align: left; /* Align ke kiri */
+}
+
+#search-history {
+  list-style: none;
+  padding: 0;
+}
+
+#search-history li {
+  padding: 10px;
+  cursor: pointer;
+  border-bottom: 1px solid var(--nav-border-color);
+  transition: background-color 0.2s ease;
+}
+
+#search-history li:hover {
+  background-color: #f0f0f0; /* Light mode */
+}
+
+#search-history li.long-pressed {
+  background-color: #f00; /* Merah untuk indikasi long-press */
+}
+
+#nav-sidebar-toggle {
+  margin-right: 10px; /* Add some spacing */
+  padding: 5px;
+  background: transparent;
+  border: none;
+  color: var(--text-color);
+  cursor: pointer;
+  font-size: 1.3rem;
+}
+#nav-sidebar-toggle:hover {
+  color: var(--hover-color);
+}
+
+
+/* LANDING */
+#landing {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  padding: 20px;
+  box-sizing: border-box;
+  overflow-y: hidden; /* This line disables vertical scrolling */
+  height: 100vh; /* Ensure it takes full viewport height */
+
+}
+#landing-content {
+  text-align: center;
+  transition: opacity 0.8s ease, filter 0.8s ease;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  max-width: 90%;
+  gap: 10px;
+  margin: 0; /* Removed margin */
+  padding: 0; /* Removed padding */
+}
+.cloud-logo {
+  width: 150px;
+  height: auto;
+  object-fit: contain;
+  margin-bottom: 20px;
+}
+/* style-light.css and style-dark.css */
+#landing-greeting {
+  margin: 5px 0 5px 0; /* Reduced margin */
+  font-size: 36px;
+}
+
+#landing-content p {
+  margin-top: 0; /* Remove top margin */
+  font-size: 1.2rem;
+}
+
+
+.landing-search-container { /* Tambahkan jarak vertikal ke search bar */
+  margin-top: 20px; /* Sesuaikan jarak */
+}
+
+#landing-search::placeholder {
+  color: var(--placeholder-color);
+}
+#landing-search:focus {
+  border-color: var(--text-color);
+}
+
+/* DASHBOARD */
+#dashboard {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  padding: 20px;
+  box-sizing: border-box;
+}
+#dashboard.hidden {
+  display: flex;
+  opacity: 0;
+  pointer-events: none;
+}
+#dashboard.hidden #dash-search-bar-top {
+  display: flex;
+}
+#dashboard.hidden #nav-left {
+  width: 100%;
+  justify-content: space-between;
+}
+#dashboard:not(.hidden) #dash-search-bar-top {
+  display: none;
+}
+#dashboard-content {
+  width: 100%;
+  max-width: 1200px;
+  height: 100%;
+  display: grid;
+  grid-template-rows: auto 23% 25% auto auto auto; /* MODIFIED LINE */
+  grid-template-columns: 60% 40%;
+  grid-template-areas:
+    "searchB searchB"
+    "main forecast"
+    "main ai"
+    "forecasts  forecasts"
+    "searchB searchB"
+    "weather-facts weather-facts";
+  gap: 8px 10px;
+  padding: 10px;
+  box-sizing: border-box;
+  opacity: 0;
+  transition: opacity 0.8s ease, filter 0.8s ease;
+}
+
+/* Dashboard Content Grid - Landscape & Desktop */
+@media (orientation: landscape), (min-width: 769px) {
+  #dashboard-content {
+    grid-template-rows: auto 23% auto auto auto;
+    grid-template-columns: 60% 40%;
+    grid-template-areas:
+      "main forecast"
+      "main ai"
+      "forecasts  forecasts"
+      "searchB searchB"
+      "weather-facts weather-facts";
+  }
+
+  #weather-facts {
+    grid-area: weather-facts;
+  }
+}
+
+/* Grid Area Assignment */
+#main-weather-card {
+  grid-area: main;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  overflow: hidden;
+  align-items: flex-start;
+}
+#forecast-3jam {
+  grid-area: forecast;
+}
+#ai-summary {
+  grid-area: ai;
+  overflow-y: auto;
+  max-height: 200px;
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+  padding-right: 5px;
+}
+#ai-summary p {
+  white-space: normal;
+}
+#forecast-row {
+  grid-area: forecasts;
+  display: grid;
+  justify-content: space-between;
+  align-items: center;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 10px;
+  margin-top: 10px;
+}
+#dash-search-bar-top {
+    display: flex; /* Enable flexbox */
+    width: 400px; /* Make the container take full width */
+    justify-content: space-between; /* Distribute space between elements */
+    align-items: center; /* Vertically align items */
+    padding: 10px; /* Add padding as needed */
+    margin-bottom: 20px; /* Atur sesuai kebutuhan */
+}
+
+#dash-search-bar-bottom {
+  display: flex; /* Enable flexbox */
+  width: 1195px; /* Make the container take full width */
+  justify-content: center; /* Distribute space between elements */
+  align-items: center; /* Vertically align items */
+  padding: 10px; /* Add padding as needed */
+  margin-bottom: 20px; /* Atur sesuai kebutuhan */
+}
+
+/* Optional: For better spacing around the search bar */
+.dash-search-top-container,
+.dash-search-bottom-container {
+  width: 100%; /* Ensure the container takes full width */
+}
+
+/* WEATHER CARD */
+.weather-card {
+  border: 1px solid var(--card-border-color); /* Thinner border */
+  border-radius: 10px; /* Slightly smaller radius */
+  padding: 15px; /* Increased padding */
+  background-color: #fff; /* Ensure white background */
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1); /* Subtle box shadow */
+  transition: transform 0.2s ease, background 0.3s ease, border-color 0.3s;
+  font-size: 1rem; /* Consistent font size */
+}
+.weather-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--hover-color);
+}
+.weather-card.selected {
+  background: var(--selected-card-bg);
+}
+.weather-card.clickable.selected {
+  background: var(--active-forecast-card-bg);
+}
+
+/* SMALL FORECAST CARD */
+.small-forecast {
+  flex-grow: 1;
+  text-align: left;
+  font-size: 1rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  min-height: 80%;
+  padding: 8px 10px;
+}
+.small-forecast h3 {
+  margin-bottom: 4px;
+  font-size: 1.21rem;
+  text-align: left;
+  width: 100%;
+}
+.small-forecast p {
+  margin: 2px 0;
+  line-height: 1.2;
+  text-align: left;
+  width: 100%;
+  font-size: 1.1rem;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+.small-forecast p span.material-icons {
+  font-size: 1.32rem;
+  vertical-align: middle;
+  margin-left: 2px;
+}
+.small-forecast p span:not(.material-icons) {
+  font-size: 1.1rem;
+}
+.small-card-icon {
+  font-size: 1.43em !important;
+  vertical-align: middle;
+  margin-right: 5px;
+}
+
+/* Kartu yang Clickable */
+.clickable {
+  cursor: pointer;
+}
+.clickable:hover {
+  background: linear-gradient(135deg, #f3f3f3 0%, #ffffff 100%);
+}
+
+/* MAIN CARD */
+.main-greeting {
+  font-size: 1.54rem;
+  margin: 0 0 3px 0;
+}
+.main-location {
+  font-size: 2.42rem;
+  margin: 0 0 6px 0;
+}
+.main-temp-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 12px 0;
+  justify-content: flex-start;
+  text-align: left;
+  font-size: 1.8rem; /* Reduced font size */
+}
+.main-temp {
+  font-size: 4.95rem;
+  font-weight: bold;
+  text-align: left;
+}
+.main-temp-icon {
+  text-align: left;
+  margin-bottom: 0;
+}
+.main-temp-icon img {
+  width: 6rem;
+  height: 6rem;
+}
+.feels-minmax {
+  font-size: 1rem;
+  margin: 4px 0;
+}
+
+/* SEARCH BARS */
+#dash-search-top,
+#dash-search-bottom,
+#landing-search {
+  padding: 12px;
+  font-size: 1.1rem;
+  background: transparent;
+  border: 0px solid var(--input-border-color);
+  border-radius: 0px;
+  color: var(--text-color);
+  outline: none;
+  transition: border-color 0.3s;
+  box-sizing: border-box;
+  padding: 12px 16px; /* Add padding to create space */
+  background-color: inherit; /* Match parent background */
+}
+#dash-search-top::placeholder,
+#dash-search-bottom::placeholder,
+#landing-search::placeholder {
+  color: var(--placeholder-color);
+}
+#dash-search-top:focus,
+#dash-search-bottom:focus,
+#landing-search:focus {
+  border-color: var(--text-color);
+}
+#dash-search-bottom {
+  width: 100%;
+}
+#landing-search {
+  width: 280px;
+}
+
+/* FORECAST 3 JAM & DATA */
+#forecast-3jam .forecast-data-header {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+#forecast-3jam .forecast-data-header h4,
+#ai-summary h3,
+.forecast-data-header h4 {
+  margin: 0;
+  font-size: 1.21rem;
+  font-weight: bold;
+}
+#forecast-3jam .forecast-data-header .header-right {
+  text-align: right;
+}
+#forecast-3jam .forecast-data-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+#forecast-3jam .forecast-block,
+#forecast-3jam .data-block {
+  width: 48%;
+}
+#forecast-3jam .forecast-block {
+  display: flex;
+  flex-direction: column;
+}
+.forecast-item {
+  display: flex;
+  align-items: center;
+  margin-bottom: 6px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.forecast-item:last-child {
+  margin-bottom: 0;
+}
+.forecast-item img.forecast-icon {
+  width: 30px;
+  height: 30px;
+  margin-right: 8px;
+  vertical-align: middle;
+}
+.forecast-item span {
+  font-size: 1.1rem;
+}
+#forecast-3jam .data-block p,
+#forecast-3jam .forecast-block p {
+  margin: 0;
+  line-height: 1.4;
+  font-size: 1.1rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+#forecast-3jam .data-block {
+  text-align: right;
+}
+
+/* FADE CLASSES */
+.fade-out {
+  opacity: 0 !important;
+  filter: blur(10px) !important;
+}
+.fade-in {
+  opacity: 1 !important;
+  filter: blur(0) !important;
+}
+
+/* SEARCH CONTAINER */
+.search-container {
+  display: flex;
+  align-items: center;
+  border-radius: 20px;
+  border: 1px solid var(--input-border-color);
+  overflow: hidden;
+}
+.search-container.extended-search-container {
+  border-radius: 25px;
+}
+
+.search-button,
+.locate-button {
+  background: transparent;
+  border: none;
+  color: var(--text-color);
+  padding: 10px;
+  cursor: pointer;
+  transition: background-color 0.3s;
+  font-size: 1.1rem;
+}
+.search-button:hover,
+.locate-button:hover {
+  background-color: #eee;
+}
+
+/* RESPONSIVE: MOBILE UI (PORTRAIT) */
+@media (orientation: portrait) {
+  :root {
+    font-size: 15px;
+  }
+  #dashboard-content {
+    grid-template-rows: auto auto auto auto auto auto auto auto;
+    grid-template-columns: 1fr;
+    grid-template-areas:
+      "searchT"
+      "main"
+      "ai"
+      "forecast-3jam"
+      "forecasts-title"
+      "forecasts-hari-ini"
+      "forecasts-lainnya"
+      "weather-facts";
+    gap: 10px;
+    display: grid !important;
+  }
+  #dash-search-bar-top {
+    display: flex !important;
+    grid-area: searchT;
+    justify-content: center;
+    padding-left: 0;
+    margin-bottom: 10px;
+  }
+  #main-weather-card {
+    grid-area: main;
+  }
+  #ai-summary {
+    grid-area: ai;
+  }
+  #forecast-3jam {
+    grid-area: forecast-3jam;
+    display: block !important;
+  }
+  #forecasts-title {
+    grid-area: forecasts-title;
+    text-align: left;
+    padding-left: 10px;
+    font-weight: bold;
+    font-size: 1.2rem;
+  }
+  #forecast-row {
+    grid-area: forecasts-lainnya;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    grid-template-areas:
+      "hari-ini hari-ini"
+      "besok lainnya1"
+      "lainnya2 lainnya3";
+  }
+  #forecast-hari-ini {
+    grid-area: hari-ini;
+    grid-column: 1 / -1;
+  }
+  #forecast-besok {
+    grid-area: besok;
+  }
+  #forecast-lainnya-1 {
+    grid-area: lainnya1;
+  }
+  #forecast-lainnya-2,
+  #forecast-lainnya-3 {
+    grid-area: lainnya2;
+  }
+  #forecast-lainnya-3 {
+    grid-area: lainnya3;
+  }
+  #dash-search-bar-bottom {
+    display: none;
+  }
+  #forecast-row.default-grid {
+    display: none;
+  }
+
+  /* Fact Container Mobile */
+  #weather-facts {
+    grid-area: weather-facts;
+  }
+  #fact-container {
+    flex-direction: column; /* Stack fact cards vertically on mobile */
+    align-items: stretch; /* Make cards full width */
+  }
+  .fact-card {
+    min-width: auto; /* Allow cards to take full width */
+    max-width: 100%; /* Ensure full width */
+    margin-bottom: 10px; /* Spacing between cards */
+  }
+}
+
+/* LOADING WINDOW STYLING - LIGHT MODE */
+.loading-window {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background-color: var(--loading-bg);
+  color: var(--loading-text-color);
+  padding: 20px;
+  border-radius: 10px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+  border: 1px solid var(--loading-border-color);
+  min-width: 250px;
+  max-width: 80%;
+  z-index: 1001;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.3s, visibility 0.3s, transform 0.3s;
+}
+.loading-window.show {
+  opacity: 1;
+  visibility: visible;
+  transform: translate(-50%, -50%) scale(1);
+}
+.loading-window.hidden {
+  transform: translate(-50%, -40%) scale(0.95);
+}
+.loading-content {
+  text-align: center;
+}
+.loading-icon {
+  font-size: 2rem;
+  margin-bottom: 10px;
+  display: block;
+  margin-left: auto;
+  margin-right: auto;
+}
+#loading-message {
+  margin-bottom: 15px;
+  word-wrap: break-word;
+}
+.loading-button {
+  background-color: var(--notification-button-bg);
+  color: var(--notification-text-color);
+  border: none;
+  padding: 10px 20px;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: background-color 0.3s;
+  font-size: 1rem;
+}
+.loading-button:hover {
+  background-color: var(--notification-button-hover-bg);
+}
+
+/* NOTIFICATION WINDOW STYLING - LIGHT MODE */
+.notification-window {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background-color: var(--notification-bg);
+  color: var(--notification-text-color);
+  padding: 20px;
+  border-radius: 10px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+  border: 1px solid var(--notification-border-color);
+  min-width: 250px;
+  max-width: 80%;
+  z-index: 1001;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.3s, visibility 0.3s, transform 0.3s;
+}
+.notification-window.show {
+  opacity: 1;
+  visibility: visible;
+  transform: translate(-50%, -50%) scale(1);
+}
+.notification-window.hidden {
+  transform: translate(-50%, -40%) scale(0.95);
+}
+.notification-content, .loading-content {
+  display: flex;
+  flex-direction: column; /* Stack items vertically */
+  align-items: center; /* Center horizontally */
+  justify-content: center; /* Center vertically */
+  height: 100%; /* Ensure the flex container takes up the full height */
+  width: 100%; /* Ensure the flex container takes up the full width */
+}
+.notification-icon {
+  font-size: 2rem;
+  margin-bottom: 10px;
+  display: block;
+  margin-left: auto;
+  margin-right: auto;
+}
+#notification-message {
+  margin-bottom: 15px;
+  word-wrap: break-word;
+}
+.notification-button {
+  background-color: var(--notification-button-bg);
+  color: var(--notification-text-color);
+  border: none;
+  padding: 10px 20px;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: background-color 0.3s;
+  font-size: 1rem;
+}
+.notification-button:hover {
+  background-color: var(--notification-button-hover-bg);
+}
+
+/* BLUR OVERLAY STYLING - LIGHT MODE */
+.blur-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(255, 255, 255, 0.4);
+  backdrop-filter: blur(5px);
+  z-index: 1000;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.3s, visibility 0.3s;
+}
+.blur-overlay.show {
+  opacity: 1;
+  visibility: visible;
+}
+
+#theme-toggle {
+  margin: 0 10px;
+  cursor: pointer;
+  background: transparent;
+  border: none;
+  color: var(--text-color);
+  font-size: 1.3rem;
+  transition: color 0.3s;
+}
+
+#theme-toggle:hover {
+  color: var(--hover-color);
+}
+
+#theme-toggle .material-icons {
+  vertical-align: middle;
+}
+
+/* Tambahkan style untuk state light */
+#theme-toggle.light .material-icons {
+  content: "\E8F2"; /* brightness_4 */
+}
+
+#theme-toggle.dark .material-icons {
+  content: "\E8EF"; /* brightness_2 */
+}
+
+#about-button {
+  margin: 0 10px;
+  cursor: pointer;
+  background: transparent;
+  border: none;
+  color: var(--text-color);
+  font-size: 1.3rem;
+  transition: color 0.3s;
+}
+
+#about-button:hover {
+  color: var(--hover-color);
+}
+
+#about-button .material-icons {
+  vertical-align: middle;
+}
+
+/* Spasi antara kartu ramalan 5 hari */
+#forecast-row > div {
+  margin-bottom: 10px; /* Sesuaikan sesuai kebutuhan agar cocok dengan spasi search bar */
+}
+
+/* Gaya untuk konten ramalan 5 hari */
+.forecast-content {
+  display: flex;
+  flex-direction: column; /* Mengatur item secara vertikal */
+  justify-content: center; /* Memusatkan item secara vertikal */
+  align-items: center; /* Memusatkan item secara horizontal */
+  gap: 5px;          /* Menambahkan spasi antar ikon dan teks */
+  text-align: center; /* Memastikan teks di tengah */
+}
+
+.forecast-icon-temp {
+  display: flex;
+  align-items: center; /* Rata tengah secara vertikal */
+  gap: 5px;
+}
+
+.forecast-icon { /* Style untuk ikon cuaca */
+  width: 30px; /* Ukuran ikon lebih besar */
+  height: 30px;
+}
+
+.forecast-day-name {
+  font-size: 1rem; /* Ukuran font disesuaikan */
+  margin-bottom: 4px;
+  text-align: center; /* Memastikan nama hari tetap di tengah */
+}
+
+.forecast-content span {
+  display: block; /* Setiap span dalam baris baru */
+  width: 100%;     /* Lebar penuh untuk memastikan text-align center bekerja */
+  text-align: center; /* Memusatkan teks di dalam span */
+  font-size: 1rem; /* Ukuran font untuk suhu dan tanggal */
+}
+
+
+/* Detail suhu kartu utama */
+.main-temp-row {
+  font-size: 1.8rem; /* Ukuran font dikurangi */
+}
+
+.feels-minmax {
+  font-size: 1rem; /* Ukuran yang sama dengan "Rendah/Tinggi" */
+}
+
+/* About Window Styles - LIGHT MODE */
+.about-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(255, 255, 255, 0.4); /* Adjust opacity as needed */
+  backdrop-filter: blur(5px);
+  z-index: 1001;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.3s, visibility 0.3s;
+}
+
+.about-overlay.show {
+  opacity: 1;
+  visibility: visible;
+}
+
+.about-window {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background-color: var(--about-bg); /* Use variable for theme consistency */
+  color: var(--about-text-color);
+  padding: 20px;
+  border-radius: 10px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+  border: 1px solid var(--about-border-color);
+  max-width: 90vw; /* Responsive width */
+  max-height: 90vh; /* Responsive height */
+  max-width: none; /* Remove max-width */
+  min-width: none; /* Remove min-width */
+  overflow: hidden;
+  z-index: 1002;
+}
+
+.about-close {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  background: transparent;
+  border: none;
+  color: var(--about-text-color);
+  cursor: pointer;
+  font-size: 1.5rem;
+}
+
+.about-section {
+  border: 1px solid var(--card-border-color);
+  border-radius: 10px;
+  padding: 15px;
+  margin-bottom: 10px;
+  overflow-y: auto;
+  max-height: calc(90vh - 100px); /* Adjust max height as needed, and keep space for title and bottom margin */
+}
+
+.about-section pre {
+  background-color: #eee; /* Light background for code */
+  color: #333; /* Dark text for code */
+  padding: 10px;
+  overflow-x: auto;
+  white-space: pre-wrap; /* Untuk wrap text dalam pre */
+}
+
+.about-section.pembuat {
+  display: flex; /* Use flexbox for layout */
+  flex-direction: column; /* Stack makers vertically */
+  align-items: center; /* Center vertically */
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.about-section.pembuat > .maker {
+  margin-bottom: 20px; /* Space between each maker */
+  width: 100%; /* Ensure makers take full width */
+  text-align: center; /* Center text inside maker */
+}
+
+.about-section.pembuat > .maker:last-child {
+  margin-bottom: 0; /* No margin for the last maker */
+}
+
+/* For Makers 2 & 3 side-by-side on larger screens */
+@media (min-width: 600px) {
+  .about-section.pembuat {
+    flex-direction: row; /* Arrange makers horizontally */
+    flex-wrap: wrap; /* Allow wrapping to the next line */
+    justify-content: space-around; /* Distribute space evenly */
+  }
+  .about-section.pembuat > .maker {
+    width: calc(50% - 10px); /* Adjust width for two columns with some gap */
+  }
+}
+
+
+.about-section.pembuat img {
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  object-fit: cover;
+  margin-bottom: 10px;
+}
+
+.about-section.pembuat .maker {
+  text-align: center;
+}
+
+/* Responsive adjustments for smaller screens */
+@media (max-width: 600px) {
+  .about-section.pembuat {
+    grid-template-columns: 1fr; /* Stack vertically on smaller screens */
+    grid-template-rows: auto auto auto; /* Three rows */
+  }
+  .about-section.pembuat > .maker:nth-child(n+2) {
+    grid-template-columns: 1fr; /* Stack vertically on smaller screens */
+  }
+}
+
+
+.maker {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.profile-pic {
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  object-fit: cover;
+  margin-bottom: 10px;
+}
+
+.small-text {
+  font-size: 0.8rem;
+}
+
+.about-window::-webkit-scrollbar {
+  width: 8px;
+}
+
+.about-window::-webkit-scrollbar-thumb {
+  background-color: var(--scrollbar-thumb-color);
+  border-radius: 4px;
+}
+
+.about-sidebar {
+  width: 150px; /* Adjust width as needed */
+  float: left;
+  padding-right: 20px; /* Add spacing between sidebar and content */
+}
+
+.about-sidebar ul {
+  list-style: none;
+  padding: 0;
+}
+
+.about-sidebar li {
+  padding: 10px;
+  cursor: pointer;
+  border-bottom: 1px solid var(--card-border-color);
+}
+
+.about-sidebar li.active {
+  background-color: var(--hover-color); /* Highlight active tab */
+}
+
+.about-window {
+  display: flex; /* Enable flexbox for sidebar and content */
+}
+
+.about-content {
+  flex: 1; /* Allow content to take remaining space */
+}
+
+/* General Styles */
+/* style-light.css dan style-dark.css */
+#weather-facts {
+  background-color: transparent !important; /* Hapus background */
+  border: none !important; /* Hapus border */
+  padding: 0 !important; /* Hapus padding */ /* Tambahan untuk menghilangkan padding */
+  margin-top: 8px; /* Lebih dekat ke search bar */
+  text-align: center;
+  display: none; /* Hidden by default, shown in dashboard */
+  margin-bottom: 30px; /* Atur sesuai kebutuhan */
+}
+
+#dashboard:not(.hidden) #weather-facts { /* Show only in dashboard */
+  display: block;
+}
+#dashboard:not(.hidden) #landing-powered-by {
+  display: block;
+}
+
+#weather-facts h3 {
+  margin-bottom: 4px; /* Reduced margin */
+  font-size: 1.4rem;
+  font-weight: bold;
+}
+
+#coordinates-display {
+  margin-top: 0; /* Remove top margin */
+  margin-bottom: 8px; /* Reduced margin */
+  font-size: 0.9rem; /* Smaller font size */
+  font-style: normal; /* Remove italic style */
+  color: var(--placeholder-color); /* Use placeholder color for less emphasis */
+}
+
+#fact-controls {
+  display: flex;
+  justify-content: center; /* Center the buttons */
+  gap: 10px; /* Space between buttons */
+  margin-bottom: 12px; /* Space below buttons */
+}
+
+.fact-button {
+  background: transparent;
+  border: none;
+  color: var(--text-color);
+  font-size: 1.5rem; /* Adjust size as needed */
+  cursor: pointer;
+  transition: color 0.3s;
+  padding: 0; /* Remove padding */
+  line-height: 1; /* Adjust line height to vertically center icon */
+}
+
+.fact-button:hover {
+  color: var(--hover-color);
+}
+
+
+/* Fact Container */
+#fact-container {
+  display: flex;
+  flex-wrap: wrap; /* Ensure cards wrap properly */
+  align-items: stretch; /* Align items to stretch in desktop layout */
+  justify-content: center;
+  gap: 12px; /* Spacing between elements */
+}
+
+/* Fact Cards */
+.fact-card {
+  flex: 1;
+  min-width: 220px;
+  max-width: 280px;
+  padding: 12px;
+  border: 1px solid var(--card-border-color);
+  border-radius: 8px;
+  background-color: #f9f9f9; /* Light mode background */
+  color: var(--text-color); /* Light mode text */
+  box-shadow: 2px 2px 6px rgba(0, 0, 0, 0.1);
+  transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
+}
+
+.fact-card:hover {
+  transform: scale(1.05);
+  box-shadow: 3px 3px 10px rgba(0, 0, 0, 0.15);
+}
+
+/* Animations */
+.slide-in {
+  animation: slideIn 0.6s ease-in-out forwards;
+}
+
+@keyframes slideIn {
+  from {
+    transform: translateY(15px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+.slide-out {
+  animation: slideOut 0.6s ease-in-out forwards;
+}
+
+@keyframes slideOut {
+  from {
+    transform: translateY(0);
+    opacity: 1;
+  }
+  to {
+    transform: translateY(-15px);
+    opacity: 0;
+  }
+}
+
+/* Mobile Adjustments */
+@media (max-width: 768px) {
+  #fact-controls {
+    margin-bottom: 8px; /* Reduced margin for mobile */
+  }
+  #fact-container {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .fact-card {
+    min-width: auto;
+    max-width: 100%;
+    margin-bottom: 10px; /* Spacing between cards */
+  }
+
+  /* Horizontal Fact Cards on Desktop */
+  @media (min-width: 769px) {
+    #fact-container {
+      flex-direction: row; /* Horizontal layout for desktop */
+      align-items: stretch; /* Align items vertically in row */
+    }
+  }
+}
+/* Modified grid-template-rows in #dashboard-content to auto */
+#dashboard-content {
+  width: 100%;
+  max-width: 1200px;
+  height: 100%;
+  display: grid;
+  grid-template-rows: auto 23% 25% auto auto auto; /* MODIFIED LINE */
+  grid-template-columns: 60% 40%;
+  grid-template-areas:
+    "searchB searchB"
+    "main forecast"
+    "main ai"
+    "forecasts  forecasts"
+    "searchB searchB"
+    "weather-facts weather-facts";
+  gap: 8px 10px;
+  padding: 10px;
+  box-sizing: border-box;
+  opacity: 0;
+  transition: opacity 0.8s ease, filter 0.8s ease;
+}
+
+/* style-light.css and style-dark.css */
+.powered-by {
+  margin-top: 100px; /* Adjust vertical gap as needed */
+  text-align: center;
+}
+
+.powered-by p {
+  color: var(--placeholder-color); /* Use the placeholder color variable */
+  font-size: 1.3rem;
+  margin-bottom: 10px;
+}
+
+.logo-container {
+  display: flex;
+  justify-content: center;
+  align-items: center; /* Vertically align logos */
+  gap: 30px; /* Space between logos */
+}
+
+.logo-container img {
+  height: 80px; /* Adjust height as needed */
+  width: auto; /* Maintain aspect ratio */
+  object-fit: contain; /* Ensure logos fill their containers */
+}
+
+/* Stack logos vertically on mobile */
+@media (max-width: 768px) {
+  .logo-container {
+    flex-direction: column; /* Stack logos vertically */
+    gap: 20px; /* Adjust spacing between stacked logos */
+  }
+}
+
+#landing {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  padding: 20px;
+  box-sizing: border-box;
+  overflow: hidden; /* Prevents scrolling within the landing section */
+  height: 100vh; /* Ensures it takes full viewport height */
+}
+
+#landing-content {
+  text-align: center;
+  transition: opacity 0.8s ease, filter 0.8s ease;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  max-height: 100%; /* Prevents content from overflowing */
+  gap: 10px;
+  margin: 0; /* Removed margin */
+  padding: 0; /* Removed padding */
+}
+
+

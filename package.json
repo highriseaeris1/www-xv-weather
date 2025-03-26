@@ -1,0 +1,27 @@
+{
+  "name": "weather-app",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "@google/generative-ai": "^0.24.0",
+    "express": "^4.21.2",
+    "marked": "^15.0.7",
+    "node-fetch": "^2.7.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/[REDACTED]/xv-weather-test.git"
+  },
+  "bugs": {
+    "url": "https://github.com/[REDACTED]/xv-weather-test/issues"
+  },
+  "homepage": "https://github.com/[REDACTED]/xv-weather-test#readme"
+}

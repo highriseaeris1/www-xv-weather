@@ -1,0 +1,12 @@
+[build]
+  publish = "."  # Publish directory is the root of your project
+  functions = "netlify/functions" # Path to your Netlify Functions
+
+[dev]
+  framework = "#static" # or "#custom" if you need more control
+  port = 3000
+  publish = "."
+
+[[proxy]]
+  path = "/api/*" # Proxy requests to /api to the functions
+  target = "/.netlify/functions/:splat"
