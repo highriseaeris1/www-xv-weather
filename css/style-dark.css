@@ -75,7 +75,5 @@ body { color-scheme: dark; }
   border: 1px solid #3c4043;
 }
 
-#landing-powered-by .logo-container img { filter: brightness(0.9) contrast(1.1); }
-#landing-powered-by .logo-container img[alt="Google Gemini"] { filter: invert(1) hue-rotate(180deg) brightness(0.9); }
-#landing-powered-by .logo-container img[alt="OpenWeatherMap"] { filter: brightness(1); }
-.cloud-logo { filter: brightness(0.9); }
+#landing-powered-by .logo-container img[alt="Google Gemini"] { filter: none; }
+#landing-powered-by .logo-container img[alt="OpenWeatherMap"] { filter: none; }
