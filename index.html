@@ -3,11 +3,24 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
+  
+  <!-- Prevent indexing by search engines -->
   <meta name="robots" content="noindex, nofollow">
+  
+  <!-- Privacy and security -->
   <meta name="referrer" content="no-referrer">
   <meta http-equiv="X-Content-Type-Options" content="nosniff">
   <meta http-equiv="Permissions-Policy" content="geolocation=(), microphone=(), camera=()">
+  <!-- Example Content Security Policy (adjust as needed) -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://fonts.googleapis.com; style-src 'self' https://fonts.googleapis.com;">
+  
+  <!-- Description for link embeds -->
+  <meta name="description" content="Simple weather app powered by OpenWeatherMap and Gemini API">
+  <meta property="og:description" content="Simple weather app powered by OpenWeatherMap and Gemini API">
+  <meta name="twitter:description" content="Simple weather app powered by OpenWeatherMap and Gemini API">
+  
   <title>Xv Weather</title>
+  
   <!-- Google Sans -->
   <link
     rel="stylesheet"
@@ -19,9 +32,11 @@
     href="https://fonts.googleapis.com/icon?family=Material+Icons"
   />
   <link rel="icon" href="favicon.ico" id="dynamic-favicon" />
+  
   <!-- Theme Stylesheets -->
   <link rel="stylesheet" href="css/style-light.css" id="light-theme-style" />
   <link rel="stylesheet" href="css/style-dark.css" id="dark-theme-style" disabled />
+  
   <!-- Base Stylesheet (Loaded last to potentially override themes if needed, though variables are preferred) -->
   <!-- style-base.css is imported within light/dark files now -->
 </head>
@@ -88,7 +103,6 @@
         </div>
     </div>
 </section>
-
 
   <!-- DASHBOARD SECTION -->
   <section id="dashboard" class="hidden"> <!-- Start hidden -->
@@ -231,7 +245,6 @@
     </div>
   </div>
 
-
   <!-- ABOUT WINDOW -->
   <div id="about-overlay" class="overlay-container hidden"> <!-- Start hidden -->
       <div class="overlay-backdrop"></div> <!-- Blurred background -->
@@ -251,7 +264,6 @@
           </div>
       </div>
   </div>
-
 
   <script src="js/script.js"></script>
 </body>
