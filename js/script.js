@@ -1,197 +1,218 @@
 /* script.js */
-document.addEventListener('DOMContentLoaded', initializeApp);
+/* --- START OF FILE script.js --- */
+document.addEventListener('DOMContentLoaded', () => {
+  // --- Element Selectors ---
+  const landingSection = document.getElementById('landing');
+  const landingContent = document.getElementById('landing-content');
+  const landingSearch = document.getElementById('landing-search');
+  const landingGreeting = document.getElementById('landing-greeting');
 
-function initializeApp() {
-  // --- Element Selectors (Cached for Performance) ---
-  const elements = {
-    landingSection:        document.getElementById('landing'),
-    landingContent:        document.getElementById('landing-content'),
-    landingSearch:         document.getElementById('landing-search'),
-    landingGreeting:       document.getElementById('landing-greeting'),
-    dashboardSection:      document.getElementById('dashboard'),
-    dashboardContent:      document.getElementById('dashboard-content'),
-    navTitle:              document.getElementById('nav-title'),
-    dashSearchTop:         document.getElementById('dash-search-top'),
-    dashSearchBottom:      document.getElementById('dash-search-bottom'),
-    forecastRow:           document.getElementById('forecast-row'),
-    forecast3JamCard:       document.getElementById('forecast-3jam'),
-    landingSearchButton:   document.getElementById('landing-search-button'),
-    landingLocateButton:   document.getElementById('landing-locate-button'),
-    dashSearchTopButton:    document.getElementById('dash-search-top-button'),
-    dashLocateTopButton:    document.getElementById('dash-locate-top-button'),
-    dashSearchBottomButton: document.getElementById('dash-search-bottom-button'),
-    dashLocateBottomButton: document.getElementById('dash-locate-bottom-button'),
-    notificationWindow:    document.getElementById('notification-window'),
-    notificationMessage:   document.getElementById('notification-message'),
-    notificationButtonOk:  document.getElementById('notification-button-ok'),
-    loadingWindow:         document.getElementById('loading-window'),
-    loadingMessage:        document.getElementById('loading-message'),
-    loadingButtonOk:       document.getElementById('loading-button-ok'),
-    blurOverlay:           document.getElementById('blur-overlay'),
-    loadingOverlay:        document.getElementById('loading-overlay'),
-    mainGreeting:          document.querySelector('.main-greeting'),
-    mainLocation:          document.querySelector('.main-location'),
-    mainTemp:              document.querySelector('.main-temp'),
-    mainTempIcon:          document.querySelector('.main-temp-icon'),
-    feelsLikeText:         document.querySelector('.feels-like'),
-    tempRangeText:         document.querySelector('.temp-range'),
-    forecast3JamContent:    document.querySelector('#forecast-3jam .forecast-data-content .forecast-block'),
-    dataBlockContent:      document.querySelector('#forecast-3jam .forecast-data-content .data-block p'),
-    aiSummaryText:         document.querySelector('#ai-summary p'),
-    faviconLink:           document.getElementById('dynamic-favicon'),
-    sidebar:               document.getElementById('sidebar'),
-    sidebarToggle:         document.getElementById('nav-sidebar-toggle'),
-    searchHistoryList:     document.getElementById('search-history'),
-    themeToggle:           document.getElementById('theme-toggle'),
-    aboutOverlay:          document.getElementById('about-overlay'),
-    aboutWindow:           document.getElementById('about-window'),
-    aboutCloseButton:      document.getElementById('about-close'),
-    aboutContent:          document.getElementById('about-content'),
-    aboutButton:           document.getElementById('about-button'),
-    weatherFactsSection:   document.getElementById('weather-facts'),
-    coordinatesDisplay:    document.getElementById('coordinates-display'),
-    factCardsContainer:    document.getElementById('fact-cards'),
-    factPrevButton:        document.getElementById('fact-prev'),
-    factNextButton:        document.getElementById('fact-next')
-  };
+  const dashboardSection = document.getElementById('dashboard');
+  const dashboardContent = document.getElementById('dashboard-content');
+  const navTitle = document.getElementById('nav-title');
+  const dashSearchTop = document.getElementById('dash-search-top');
+  const dashSearchBottom = document.getElementById('dash-search-bottom');
+  const forecastRow = document.getElementById('forecast-row');
+  const forecast3JamCard = document.getElementById('forecast-3jam');
 
+  // Buttons
+  const landingSearchButton = document.getElementById('landing-search-button');
+  const landingLocateButton = document.getElementById('landing-locate-button');
+  const dashSearchTopButton = document.getElementById('dash-search-top-button');
+  const dashLocateTopButton = document.getElementById('dash-locate-top-button');
+  const dashSearchBottomButton = document.getElementById('dash-search-bottom-button');
+  const dashLocateBottomButton = document.getElementById('dash-locate-bottom-button');
+
+  // Notification & Loading Elements
+  const notificationWindow = document.getElementById('notification-window');
+  const notificationMessage = document.getElementById('notification-message');
+  const notificationButtonOk = document.getElementById('notification-button-ok');
+  const loadingWindow = document.getElementById('loading-window');
+  const loadingMessage = document.getElementById('loading-message');
+  const loadingButtonOk = document.getElementById('loading-button-ok');
+  const blurOverlay = document.getElementById('blur-overlay');
+  const loadingOverlay = document.getElementById('loading-overlay');
+
+  // Main Card Elements
+  const mainGreeting = document.querySelector('.main-greeting');
+  const mainLocation = document.querySelector('.main-location');
+  const mainTemp = document.querySelector('.main-temp');
+  const mainTempIcon = document.querySelector('.main-temp-icon');
+  const feelsMinmax = document.querySelectorAll('.feels-minmax');
+
+  // Forecast Elements
+  const forecast3JamContent = document.querySelector('#forecast-3jam .forecast-data-content .forecast-block');
+  const dataBlockContent = document.querySelector('#forecast-3jam .forecast-data-content .data-block p');
   const forecastCards = {
-    hariIni:     elements.forecastRow.querySelector('#forecast-hari-ini'),
-    besok:       elements.forecastRow.querySelector('#forecast-besok'),
-    lainnya1:    elements.forecastRow.querySelector('#forecast-lainnya-1'),
-    lainnya2:    elements.forecastRow.querySelector('#forecast-lainnya-2'),
-    lainnya3:    elements.forecastRow.querySelector('#forecast-lainnya-3')
+    hariIni: document.getElementById('forecast-hari-ini'),
+    besok: document.getElementById('forecast-besok'),
+    lainnya1: document.getElementById('forecast-lainnya-1'),
+    lainnya2: document.getElementById('forecast-lainnya-2'),
+    lainnya3: document.getElementById('forecast-lainnya-3'),
   };
-
   const forecastCardTextElements = {
-    hariIni:     elements.forecastRow.querySelector('#forecast-hari-ini-text'),
-    besok:       elements.forecastRow.querySelector('#forecast-besok-text'),
-    lainnya1:    elements.forecastRow.querySelector('#forecast-lainnya-1-text'),
-    lainnya2:    elements.forecastRow.querySelector('#forecast-lainnya-2-text'),
-    lainnya3:    elements.forecastRow.querySelector('#forecast-lainnya-3-text')
+    hariIni: document.getElementById('forecast-hari-ini-text'),
+    besok: document.getElementById('forecast-besok-text'),
+    lainnya1: document.getElementById('forecast-lainnya-1-text'),
+    lainnya2: document.getElementById('forecast-lainnya-2-text'),
+    lainnya3: document.getElementById('forecast-lainnya-3-text'),
   };
 
-  const aboutTabs = {
-    tentang:  createAboutTab('tentang'),
-    pembuat:  createAboutTab('pembuat'),
-    readme:   createAboutTab('readme')
-  };
+  // AI Summary Element
+  const aiSummaryText = document.querySelector('#ai-summary p');
 
-  // --- Theme Toggle Implementation ---
-  let currentTheme = localStorage.getItem('theme') || 'auto';
-  applyTheme(currentTheme);
-  elements.themeToggle.addEventListener('click', toggleTheme);
+  // Favicon Element
+  const faviconLink = document.getElementById('dynamic-favicon');
 
-  function applyTheme(theme) {
+  // Sidebar elements
+  const sidebar = document.getElementById('sidebar');
+  const sidebarToggle = document.getElementById('nav-sidebar-toggle');
+  const searchHistoryList = document.getElementById('search-history');
+
+  // Theme Toggle Implementation START
+  const themeToggle = document.getElementById('theme-toggle');
+  let currentTheme = 'auto'; // Default theme
+
+  const applyTheme = (theme) => {
     document.body.classList.remove('light-mode', 'dark-mode');
     if (theme === 'dark') {
       document.body.classList.add('dark-mode');
-      elements.themeToggle.innerHTML = '<i class="material-icons">brightness_2</i>';
+      currentTheme = 'dark';
+      themeToggle.classList.add('dark');
+      themeToggle.classList.remove('light');
     } else if (theme === 'light') {
       document.body.classList.add('light-mode');
-      elements.themeToggle.innerHTML = '<i class="material-icons">brightness_4</i>';
+      currentTheme = 'light';
+      themeToggle.classList.add('light');
+      themeToggle.classList.remove('dark');
     } else {
-      const systemTheme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-      applyTheme(systemTheme); // Apply system theme first
-      elements.themeToggle.innerHTML = '<i class="material-icons">brightness_auto</i>';
-      return; // Skip setting localStorage for auto, and prevent infinite loop
+      currentTheme = 'auto';
+      themeToggle.classList.remove('dark', 'light');
     }
-    localStorage.setItem('theme', theme);
-    currentTheme = theme;
+    localStorage.setItem('theme', currentTheme);
+  };
+
+  const toggleTheme = () => {
+    if (currentTheme === 'auto') {
+      const systemTheme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      applyTheme(systemTheme);
+    } else if (currentTheme === 'light') {
+      applyTheme('dark');
+    } else {
+      applyTheme('light');
+    }
+  };
+
+  // Load theme from local storage
+  const storedTheme = localStorage.getItem('theme');
+  let initialTheme = storedTheme;
+
+  // If no theme is stored, use system preference ONLY ONCE at startup.
+  if (!storedTheme) {
+    initialTheme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
   }
 
-  function toggleTheme() {
-    const nextTheme = currentTheme === 'light' ? 'dark' : (currentTheme === 'dark' ? 'auto' : 'light');
-    applyTheme(nextTheme);
-  }
-  // --- End Theme Toggle ---
+  applyTheme(initialTheme);
 
-  // --- About Window ---
-  createAboutContent();
-  elements.aboutButton.addEventListener('click', showAbout);
-  elements.aboutCloseButton.addEventListener('click', hideAbout);
-  elements.aboutOverlay.addEventListener('click', (event) => { if (event.target === elements.aboutOverlay) hideAbout(); });
+  themeToggle.addEventListener('click', toggleTheme);
+  // Theme Toggle Implementation END
 
-  function createAboutTab(tabName) {
-    return document.createElement('div');
-  }
+  // About Window Elements
+  const aboutOverlay = document.getElementById('about-overlay');
+  const aboutWindow = document.getElementById('about-window');
+  const aboutCloseButton = document.getElementById('about-close');
+  const aboutContent = document.getElementById('about-content');
+  const aboutButton = document.getElementById('about-button');
 
-  function createAboutContent() {
+  const aboutTabs = {
+    tentang: document.createElement('div'),
+    pembuat: document.createElement('div'),
+    readme: document.createElement('div'),
+  };
+
+  // Function to create About content
+  const createAboutContent = () => {
+    // Tentang Tab
     aboutTabs.tentang.innerHTML = `
       <div class="about-section">
         <h2>Xv Weather</h2>
-        <p>Aplikasi cuaca ini memberikan informasi cuaca terkini dan prakiraan cuaca untuk beberapa hari ke depan. Aplikasi ini menggunakan data dari API cuaca OpenWeatherMap dan dilengkapi dengan ringkasan cuaca yang dihasilkan oleh AI untuk memberikan gambaran yang lebih komprehensif tentang kondisi cuaca.</p>
+        <p>Aplikasi cuaca ini memberikan informasi cuaca terkini dan prakiraan cuaca untuk beberapa hari ke depan.  Aplikasi ini menggunakan data dari API cuaca OpenWeatherMap dan dilengkapi dengan ringkasan cuaca yang dihasilkan oleh AI untuk memberikan gambaran yang lebih komprehensif tentang kondisi cuaca.</p>
       </div>
     `;
 
+    // Pembuat Tab
     aboutTabs.pembuat.innerHTML = `
       <div class="about-section pembuat">
         <div class="maker">
-          <img src="assets/profile1.jpg" alt="Qxnclst" class="profile-pic">
+          <img src="assets/profile1.jpg" alt="Profile 1" class="profile-pic">
           <h3>Qxnclst</h3>
           <p class="small-text">Full-stack Code & Design</p>
         </div>
         <div class="maker">
-          <img src="assets/profile2.jpg" alt="Deandra (Red)" class="profile-pic">
+          <img src="assets/profile2.jpg" alt="Profile 2" class="profile-pic">
           <h3>Deandra (Red)</h3>
           <p class="small-text">Idea & Brainstorming</p>
         </div>
         <div class="maker">
-          <img src="assets/profile3.jpg" alt="Ibnu (Noot)" class="profile-pic">
+          <img src="assets/profile3.jpg" alt="Profile 3" class="profile-pic">
           <h3>Ibnu (Noot)</h3>
           <p class="small-text">Testing & Documentation</p>
         </div>
       </div>
     `;
-
+    // README Tab (Modified to display plain text)
     fetch('README.md')
       .then(response => response.text())
       .then(readmeText => {
-        const escapedReadme = readmeText.replace(/</g, "<").replace(/>/g, ">");
+        const escapedReadme = readmeText.replace(/&/g, "&")
+                                        .replace(/</g, "<")
+                                        .replace(/>/g, ">")
+                                        .replace(/"/g, '"')
+                                        .replace(/'/g, "'");
         aboutTabs.readme.innerHTML = `<div class="about-section"><pre>${escapedReadme}</pre></div>`;
       });
 
+    // Create the sidebar structure
     const aboutSidebar = document.createElement('div');
     aboutSidebar.classList.add('about-sidebar');
     aboutSidebar.innerHTML = `
       <ul>
-        <li data-tab="tentang" class="active">Tentang</li>
+        <li data-tab="tentang">Tentang</li>
         <li data-tab="pembuat">Pembuat</li>
         <li data-tab="readme">README Website</li>
       </ul>
     `;
 
+    // Add event listeners to sidebar items
     aboutSidebar.querySelectorAll('li').forEach(item => {
       item.addEventListener('click', () => {
         const tab = item.dataset.tab;
-        switchAboutTab(tab, aboutSidebar);
+        aboutSidebar.querySelectorAll('li').forEach(li => li.classList.remove('active'));
+        item.classList.add('active');
+        aboutContent.innerHTML = aboutTabs[tab].outerHTML;
       });
     });
-    elements.aboutWindow.prepend(aboutSidebar);
-    switchAboutTab('tentang', aboutSidebar); // Initial tab
-  }
 
-  function switchAboutTab(tabName, sidebar) {
-    sidebar.querySelectorAll('li').forEach(li => li.classList.remove('active'));
-    sidebar.querySelector(`li[data-tab="${tabName}"]`).classList.add('active');
-    elements.aboutContent.innerHTML = aboutTabs[tabName].outerHTML;
-  }
+    // Add sidebar and default tab to about window
+    aboutWindow.prepend(aboutSidebar); // Add sidebar before content
+    aboutContent.appendChild(aboutTabs.tentang); // Show "Tentang" tab by default
+  };
 
-  function showAbout() {
-    elements.aboutOverlay.classList.add('show');
-    elements.aboutOverlay.classList.remove('hidden');
-    elements.blurOverlay.classList.add('show');
-    elements.blurOverlay.classList.remove('hidden');
-  }
+  // Function to show About window
+  const showAbout = () => {
+    aboutOverlay.classList.add('show', 'animate-fade-in');
+    aboutOverlay.classList.remove('hidden', 'animate-fade-out');
+    document.body.classList.add('blurred');
+    aboutContent.appendChild(aboutTabs.tentang); // Default tab
+  };
 
-  function hideAbout() {
-    elements.aboutOverlay.classList.remove('show');
-    elements.aboutOverlay.classList.add('hidden');
-    elements.blurOverlay.classList.remove('show');
-    elements.blurOverlay.classList.add('hidden');
-    elements.aboutContent.innerHTML = '';
-  }
-  // --- End About Window ---
+  // Function to hide About window
+  const hideAbout = () => {
+    aboutOverlay.classList.remove('show', 'animate-fade-in');
+    aboutOverlay.classList.add('hidden', 'animate-fade-out');
+    document.body.classList.remove('blurred');
+    aboutContent.innerHTML = ''; // Clear content
+  };
 
   // --- Data Caching ---
   let dailyForecastDataCache = {};
@@ -200,15 +221,13 @@ function initializeApp() {
   // --- Utility Functions ---
   const getTimeGreeting = () => {
     const hour = new Date().getHours();
-    const greetings = {
-      0: 'Dini Hari', 5: 'Pagi', 11: 'Siang', 15: 'Sore', 18: 'Malam'
-    };
-    for (const key in greetings) {
-      if (hour >= parseInt(key)) {
-        return greetings[key];
-      }
-    }
-    return 'Malam'; // Default to malam if hour is not matched (shouldn't happen)
+    let timeGreeting = '';
+    if (hour >= 0 && hour < 5) timeGreeting = 'Dini Hari';
+    else if (hour >= 5 && hour < 11) timeGreeting = 'Pagi';
+    else if (hour >= 11 && hour < 15) timeGreeting = 'Siang';
+    else if (hour >= 15 && hour < 18) timeGreeting = 'Sore';
+    else timeGreeting = 'Malam';
+    return timeGreeting;
   };
 
   const getFormattedDate = () => {
@@ -217,16 +236,37 @@ function initializeApp() {
   };
 
   const stylizeWeatherDescription = (description) => {
-    return description.split(' ').map(word => word.charAt(0).toUpperCase() + word.slice(1)).join(' ');
+    return description
+      .split(' ')
+      .map(word => word.charAt(0).toUpperCase() + word.slice(1))
+      .join(' ');
+  };
+
+  const getCookie = (name) => {
+    const value = `; ${document.cookie}`;
+    const parts = value.split(`; ${name}=`);
+    if (parts.length === 2) return parts.pop().split(';').shift();
+  };
+
+  const setCookie = (name, value, days) => {
+    const date = new Date();
+    date.setTime(date.getTime() + (days * 24 * 60 * 60 * 1000));
+    const expires = "expires=" + date.toUTCString();
+    document.cookie = `${name}=${value};${expires};path=/;SameSite=Strict`;
   };
 
   const getWeatherIcon = (iconCode, animated = false) => {
     const iconMap = {
-      '01d': 'clear-day', '01n': 'clear-night', '02d': 'cloudy-1-day', '02n': 'cloudy-1-night',
-      '03d': 'cloudy-2-day', '03n': 'cloudy-2-night', '04d': 'cloudy-3-day', '04n': 'cloudy-3-night',
-      '09d': 'rainy-1-day', '09n': 'rainy-1-night', '10d': 'rainy-2-day', '10n': 'rainy-2-night',
-      '11d': 'thunderstorms', '11n': 'thunderstorms', '13d': 'snowy-1-day', '13n': 'snowy-1-night',
-      '50d': 'fog-day', '50n': 'fog-night', 'default': 'cloudy'
+      '01d': 'clear-day', '01n': 'clear-night',
+      '02d': 'cloudy-1-day', '02n': 'cloudy-1-night',
+      '03d': 'cloudy-2-day', '03n': 'cloudy-2-night',
+      '04d': 'cloudy-3-day', '04n': 'cloudy-3-night',
+      '09d': 'rainy-1-day', '09n': 'rainy-1-night',
+      '10d': 'rainy-2-day', '10n': 'rainy-2-night',
+      '11d': 'thunderstorms', '11n': 'thunderstorms',
+      '13d': 'snowy-1-day', '13n': 'snowy-1-night',
+      '50d': 'fog-day', '50n': 'fog-night',
+      'default': 'cloudy'
     };
     const iconName = iconMap[iconCode] || iconMap.default;
     return `assets/${animated ? 'animated' : 'static'}/${iconName}.svg`;
@@ -237,7 +277,7 @@ function initializeApp() {
     let hours = date.getHours();
     const minutes = String(date.getMinutes()).padStart(2, '0');
     const ampm = hours >= 12 ? 'PM' : 'AM';
-    hours = hours % 12 || 12;
+    hours = hours % 12 || 12; // jam 0 jadi 12
     return `${hours}:${minutes} ${ampm}`;
   };
 
@@ -254,116 +294,145 @@ function initializeApp() {
       "50d": "https://openweathermap.org/img/wn/204927782+qxnclst@users.noreply.github.com", "50n": "https://openweathermap.org/img/wn/204927782+qxnclst@users.noreply.github.com",
       "default": "favicon.ico"
     };
-    elements.faviconLink.href = iconMap[iconCode] || iconMap.default;
+    faviconLink.href = iconMap[iconCode] || iconMap.default;
   };
 
-  // --- UI Notification Functions ---
-  function showNotification(message) {
-    elements.notificationMessage.textContent = message;
-    elements.notificationOverlay.classList.remove('hidden');
-    elements.notificationOverlay.classList.add('show');
-    elements.blurOverlay.classList.remove('hidden');
-    elements.blurOverlay.classList.add('show');
-  }
+  // --- UI Manipulation Functions ---
+  const showNotification = (message) => {
+    notificationMessage.textContent = message;
+    notificationWindow.classList.add('show', 'animate-fade-in');
+    notificationWindow.classList.remove('hidden', 'animate-fade-out');
+    blurOverlay.classList.add('show', 'animate-fade-in');
+    blurOverlay.classList.remove('hidden', 'animate-fade-out');
+    document.body.classList.add('blurred');
+  };
 
-  function hideNotification() {
-    elements.notificationOverlay.classList.remove('show');
-    elements.notificationOverlay.classList.add('hidden');
-    elements.blurOverlay.classList.remove('show');
-    elements.blurOverlay.classList.add('hidden');
-  }
+  const hideNotification = () => {
+    notificationWindow.classList.remove('show', 'animate-fade-in');
+    notificationWindow.classList.add('hidden', 'animate-fade-out');
+    blurOverlay.classList.remove('show', 'animate-fade-in');
+    blurOverlay.classList.add('hidden', 'animate-fade-out');
+    document.body.classList.remove('blurred');
+  };
 
-  function showLoading(message = "Mendapatkan lokasi...") {
-    elements.loadingMessage.textContent = message;
-    elements.loadingOverlay.classList.remove('hidden');
-    elements.loadingOverlay.classList.add('show');
-    elements.blurOverlay.classList.remove('hidden');
-    elements.blurOverlay.classList.add('show');
-  }
+  const showLoading = (message = "Mendapatkan lokasi...") => {
+    loadingMessage.textContent = message;
+    loadingWindow.classList.add('show', 'animate-fade-in');
+    loadingWindow.classList.remove('hidden', 'animate-fade-out');
+    loadingOverlay.classList.add('show', 'animate-fade-in');
+    loadingOverlay.classList.remove('hidden', 'animate-fade-out');
+    document.body.classList.add('blurred');
+  };
 
-  function hideLoading() {
-    elements.loadingOverlay.classList.remove('show');
-    elements.loadingOverlay.classList.add('hidden');
-    elements.blurOverlay.classList.remove('show');
-    elements.blurOverlay.classList.add('hidden');
-  }
+  const hideLoading = () => {
+    loadingWindow.classList.remove('show', 'animate-fade-in');
+    loadingWindow.classList.add('hidden', 'animate-fade-out');
+    loadingOverlay.classList.remove('show', 'animate-fade-in');
+    loadingOverlay.classList.add('hidden', 'animate-fade-out');
+    document.body.classList.remove('blurred');
+  };
 
-  // --- Section Visibility Functions ---
-  function goToDashboard() {
-    elements.landingContent.classList.add('fade-out');
-    elements.landingPoweredBy = document.getElementById('landing-powered-by');
+  const goToDashboard = () => {
+    landingContent.classList.add('fade-out');
+    const poweredBy = document.getElementById('landing-powered-by'); // Get the element
     setTimeout(() => {
-      elements.landingSection.classList.add('hidden');
-      elements.dashboardSection.classList.remove('hidden');
-      elements.dashboardContent.classList.remove('fade-out');
-      elements.dashboardContent.classList.add('fade-in');
-      elements.landingPoweredBy.classList.add('hidden');
+      landingSection.style.display = 'none';
+      dashboardSection.classList.remove('hidden');
+      dashboardContent.classList.remove('fade-out');
+      dashboardContent.classList.add('fade-in');
+      poweredBy.style.display = 'none'; // Hide the powered-by section
     }, 800);
-  }
+  };
 
-  function goToLanding() {
-    elements.dashSearchTop.value = '';
-    elements.dashSearchBottom.value = '';
-    elements.dashboardContent.classList.remove('fade-in');
-    elements.dashboardContent.classList.add('fade-out');
-    elements.landingPoweredBy = document.getElementById('landing-powered-by');
+const goToLanding = () => {
+    dashSearchTop.value = '';
+    dashSearchBottom.value = '';
+    dashboardContent.classList.remove('fade-in');
+    dashboardContent.classList.add('fade-out');
+    const poweredBy = document.getElementById('landing-powered-by'); // Get the element
     setTimeout(() => {
-      elements.dashboardSection.classList.add('hidden');
-      elements.landingSection.classList.remove('hidden');
-      elements.landingContent.classList.remove('fade-out');
-      elements.landingContent.classList.add('fade-in');
-      elements.landingPoweredBy.classList.remove('hidden');
+      dashboardSection.classList.add('hidden');
+      landingSection.style.display = 'flex';
+      landingContent.classList.remove('fade-out');
+      landingContent.classList.add('fade-in');
+      poweredBy.style.display = 'block'; // Show the powered-by section
     }, 800);
-  }
-
+  };
   const updateLayoutForOrientation = () => {
     const isPortrait = window.matchMedia('(orientation: portrait)').matches;
     const isMobileWidth = window.matchMedia('(max-width: 768px)').matches;
     const useStackedGrid = isPortrait || isMobileWidth;
 
     if (useStackedGrid) {
-      elements.forecastRow.classList.remove('default-grid');
-      elements.forecastRow.classList.add('stacked-grid');
-      elements.forecast3JamCard.style.display = 'block';
+      forecastRow.classList.remove('default-grid');
+      forecastRow.classList.add('stacked-grid');
+      forecast3JamCard.style.display = 'block';
     } else {
-      elements.forecastRow.classList.add('default-grid');
-      elements.forecastRow.classList.remove('stacked-grid');
-      elements.forecast3JamCard.style.display = 'grid';
+      forecastRow.classList.add('default-grid');
+      forecastRow.classList.remove('stacked-grid');
+      forecast3JamCard.style.display = 'grid';
     }
   };
 
   // --- Data Fetching Functions ---
   const fetchWeatherData = async (cityParams) => {
-    const apiUrl = '/.netlify/functions/weather?' + (typeof cityParams === 'string' ? `q=${encodeURIComponent(cityParams)}` : `lat=${cityParams.lat}&lon=${cityParams.lon}`);
-    return fetchData(apiUrl, 'weather');
-  };
+    let apiUrl = '/.netlify/functions/weather?';
+    if (typeof cityParams === 'string') {
+      apiUrl += `q=${encodeURIComponent(cityParams)}`;
+    } else if (cityParams && typeof cityParams === 'object' && cityParams.lat && cityParams.lon) {
+      apiUrl += `lat=${cityParams.lat}&lon=${cityParams.lon}`;
+    } else {
+      throw new Error('Parameter kota tidak valid');
+    }
 
-  const fetchForecastData = async (cityParams) => {
-    const apiUrl = '/.netlify/functions/forecast?' + (typeof cityParams === 'string' ? `q=${encodeURIComponent(cityParams)}` : `lat=${cityParams.lat}&lon=${cityParams.lon}`);
-    return fetchData(apiUrl, 'forecast');
-  };
-
-  async function fetchData(apiUrl, type) {
     try {
       const response = await fetch(apiUrl);
       if (!response.ok) {
         const errorData = await response.json();
-        const message = response.status === 404 ? 'Kota tidak ditemukan' : `API Error (${type}): ${errorData.error || response.statusText}`;
+        const message = response.status === 404 ? 'Kota tidak ditemukan' : `Error API: ${errorData.error || response.statusText}`;
         throw new Error(message);
       }
       return await response.json();
     } catch (error) {
-      console.error(`Failed to fetch ${type} data:`, error);
+      console.error("Gagal fetch data cuaca:", error);
       showNotification(error.message);
       return null;
     }
-  }
+  };
+
+  const fetchForecastData = async (cityParams) => {
+    let apiUrl = '/.netlify/functions/forecast?';
+    if (typeof cityParams === 'string') {
+      apiUrl += `q=${encodeURIComponent(cityParams)}`;
+    } else if (cityParams && typeof cityParams === 'object' && cityParams.lat && cityParams.lon) {
+      apiUrl += `lat=${cityParams.lat}&lon=${cityParams.lon}`;
+    } else {
+      throw new Error('Parameter kota tidak valid');
+    }
+
+    try {
+      const response = await fetch(apiUrl);
+      if (!response.ok) {
+        const errorData = await response.json();
+        const message = response.status === 404 ? 'Prakiraan cuaca untuk kota tidak ditemukan' : `Error API (Forecast): ${errorData.error || response.statusText}`;
+        throw new Error(message);
+      }
+      return await response.json();
+    } catch (error) {
+      console.error("Gagal fetch data forecast:", error);
+      showNotification(error.message);
+      return null;
+    }
+  };
 
   const fetchAiSummary = async (weatherData) => {
     try {
       const response = await fetch('/.netlify/functions/ai-summary', {
-        method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(weatherData)
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(weatherData),
       });
+
       if (!response.ok) {
         const errorData = await response.json();
         throw new Error(`AI Summary API Error: ${errorData.error || response.statusText}`);
@@ -379,155 +448,143 @@ function initializeApp() {
   const processDailyForecasts = (forecastList, cityWeatherData) => {
     const dailyData = {};
     forecastList.forEach(forecast => {
-      const date = new Date(forecast.dt * 1000).toLocaleDateString('en-CA');
+      const date = new Date(forecast.dt * 1000).toLocaleDateString('en-CA'); // YYYY-MM-DD
       if (!dailyData[date]) {
-        dailyData[date] = createDailyForecastObject(date, cityWeatherData);
+        dailyData[date] = {
+          date: date,
+          temp_max: -Infinity,
+          temp_min: Infinity,
+          feels_like: 0,
+          weather_icon: null,
+          weather_description: null,
+          name: cityWeatherData.name,
+          sys: cityWeatherData.sys,
+          weather: [{}],
+          main: {}
+        };
       }
-      updateDailyForecastData(dailyData[date], forecast);
+      dailyData[date].temp_max = Math.max(dailyData[date].temp_max, forecast.main.temp_max);
+      dailyData[date].temp_min = Math.min(dailyData[date].temp_min, forecast.main.temp_min);
+      dailyData[date].feels_like += forecast.main.feels_like;
+      if (!dailyData[date].weather_icon) {
+        dailyData[date].weather_icon = forecast.weather[0].icon;
+        dailyData[date].weather_description = forecast.weather[0].description;
+        dailyData[date].weather[0] = forecast.weather[0];
+        dailyData[date].main = forecast.main;
+      }
     });
+
     return Object.values(dailyData).sort((a, b) => (a.date > b.date ? 1 : -1)).slice(1, 6);
   };
 
-  function createDailyForecastObject(date, cityWeatherData) {
-    return {
-      date: date, temp_max: -Infinity, temp_min: Infinity, feels_like: 0,
-      weather_icon: null, weather_description: null,
-      name: cityWeatherData.name, sys: cityWeatherData.sys, weather: [{}], main: {}
-    };
-  }
-
-  function updateDailyForecastData(dailyForecast, forecast) {
-    dailyForecast.temp_max = Math.max(dailyForecast.temp_max, forecast.main.temp_max);
-    dailyForecast.temp_min = Math.min(dailyForecast.temp_min, forecast.main.temp_min);
-    dailyForecast.feels_like += forecast.main.feels_like;
-    if (!dailyForecast.weather_icon) {
-      dailyForecast.weather_icon = forecast.weather[0].icon;
-      dailyForecast.weather_description = forecast.weather[0].description;
-      dailyForecast.weather[0] = forecast.weather[0];
-      dailyForecast.main = forecast.main;
-    }
-  }
-
   // --- Sidebar Functionality ---
   const addSearchHistory = (location) => {
-    const existingItem = Array.from(elements.searchHistoryList.children).find(li => li.textContent.includes(location));
+    const existingItem = Array.from(searchHistoryList.children).find(li => li.textContent.includes(location));
     if (!existingItem) {
       const listItem = document.createElement('li');
       listItem.textContent = location;
-      listItem.addEventListener('click', () => { initializeDashboard(location); closeSidebar(); });
-      listItem.addEventListener('contextmenu', (e) => { e.preventDefault(); removeSearchHistoryItem(listItem); });
-      listItem.addEventListener('touchstart', (e) => {
-        startTouchTimer(e, listItem);
+      listItem.addEventListener('click', () => {
+        initializeDashboard(location);
+        sidebar.classList.remove('show');
       });
-      listItem.addEventListener('touchend', () => { clearTouchTimer(); });
-      listItem.addEventListener('touchcancel', () => { clearTouchTimer(); });
-
-      elements.searchHistoryList.appendChild(listItem);
+      listItem.addEventListener('contextmenu', (e) => {
+        e.preventDefault();
+        searchHistoryList.removeChild(listItem);
+      });
+      searchHistoryList.appendChild(listItem);
     }
   };
 
-  function removeSearchHistoryItem(item) {
-    elements.searchHistoryList.removeChild(item);
-  }
-
-  let longPressTimer;
-  let targetListItem;
-
-  function startTouchTimer(event, listItem) {
-    targetListItem = listItem;
-    longPressTimer = setTimeout(() => {
-      removeSearchHistoryItem(targetListItem);
-    }, 1000); // 1 detik untuk long-press
-  }
-
-  function clearTouchTimer() {
-    clearTimeout(longPressTimer);
-  }
-
-
-  function closeSidebar() {
-    elements.sidebar.classList.remove('show');
-  }
+  const closeSidebar = () => {
+    sidebar.classList.remove('show');
+  };
 
   // --- Dashboard Update Functions ---
   const updateDashboard = async (data, aiSummary, selectedDayIndex = 0) => {
     if (!data) return;
+    // Close sidebar after successful update
     closeSidebar();
-    updateCoordinates(data);
-    updateWeatherFacts();
 
+    updateCoordinates(data); // Update koordinat
+    updateWeatherFacts(); // Update fakta cuaca
+
+    // Tentukan apakah data merupakan full weather data (current) atau hasil forecast harian
     const isFullData = data.main && data.main.temp !== undefined;
-    const tempValues = calculateTemperatureValues(data);
 
-    elements.mainLocation.textContent = `${stylizeWeatherDescription(isFullData ? data.weather[0].description : data.weather_description)} di ${data.name}, ${data.sys?.country || ''}`;
-    elements.mainTemp.textContent = `${tempValues.temp}°C`;
-    elements.feelsLikeText.textContent = `Terasa seperti: ${tempValues.feelsLike}°C`;
-    elements.tempRangeText.textContent = `Rendah ${tempValues.tempMin}°C, Tinggi ${tempValues.tempMax}°C`;
-    elements.mainTempIcon.innerHTML = `<img src="${getWeatherIcon(isFullData ? data.weather[0].icon : data.weather_icon, true)}" alt="${data.weather[0].description}" class="forecast-icon">`;
-    elements.mainGreeting.textContent = isFullData ? `${getTimeGreeting()}, ${getFormattedDate()}` : `Prakiraan ${new Date(data.date).toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' })}`;
-    elements.aiSummaryText.textContent = aiSummary;
+    // Hitung nilai suhu berdasarkan jenis data
+    const temp = isFullData
+      ? Math.round(data.main.temp)
+      : Math.round((data.temp_min + data.temp_max) / 2);
+    const feelsLike = isFullData
+      ? Math.round(data.main.feels_like)
+      : Math.round(data.feels_like || ((data.temp_min + data.temp_max) / 2));
+    const tempMin = isFullData
+      ? Math.round(data.main.temp_min)
+      : Math.round(data.temp_min);
+    const tempMax = isFullData
+      ? Math.round(data.main.temp_max)
+      : Math.round(data.temp_max);
+
+    const description = isFullData
+      ? data.weather[0].description
+      : data.weather_description;
+    const stylizedDescription = stylizeWeatherDescription(description);
+    const locationText = `${stylizedDescription} di ${data.name}, ${data.sys?.country || ''}`;
+
+    mainLocation.textContent = locationText;
+    mainTemp.textContent = `${temp}°C`;
+    feelsMinmax[0].textContent = `Terasa seperti: ${feelsLike}°C`;
+    feelsMinmax[1].textContent = `Rendah ${tempMin}°C, Tinggi ${tempMax}°C`;
+
+    const iconCode = isFullData ? data.weather[0].icon : data.weather_icon;
+    mainTempIcon.innerHTML = `<img src="${getWeatherIcon(iconCode, true)}" alt="${description}" class="forecast-icon">`;
 
     if (isFullData && selectedDayIndex === 0) {
-      await updateForecast3Hour(data.name);
+      const forecast3HourData = await fetchForecastData(data.name);
+      if (forecast3HourData?.list) {
+        const forecastList = forecast3HourData.list.slice(0, 3);
+        let forecastHTML = '';
+        forecastList.forEach(forecast => {
+          const time = formatTime(forecast.dt);
+          const tempForecast = Math.round(forecast.main.temp);
+          const iconUrl = getWeatherIcon(forecast.weather[0].icon);
+          forecastHTML += `
+            <div class="forecast-item">
+              <img src="${iconUrl}" alt="${forecast.weather[0].description}" class="forecast-icon">
+              <span>${tempForecast}°C - ${time}</span>
+            </div>
+          `;
+        });
+        forecast3JamContent.innerHTML = forecastHTML;
+        dataBlockContent.innerHTML = `Max Wind: ${data.wind?.speed || ''}m/s<br>Humidity: ${data.main?.humidity || ''}%<br>Pressure: ${data.main?.pressure || ''}hPa<br>Sunrise: ${formatTime(data.sys?.sunrise || 0)}<br>`;
+      } else {
+        forecast3JamContent.textContent = "Data belum ada";
+        dataBlockContent.innerHTML = "Data belum ada";
+      }
     } else {
-      elements.forecast3JamContent.innerHTML = '<p>Data belum ada</p>';
-      elements.dataBlockContent.innerHTML = '<p>Data belum ada</p>';
+      forecast3JamContent.innerHTML = '<p>Data belum ada</p>';
+      dataBlockContent.innerHTML = '<p>Data belum ada</p>';
     }
+
+    // Jika data full (current weather), tampilkan greeting default
+    if (isFullData) {
+      mainGreeting.textContent = `${getTimeGreeting()}, ${getFormattedDate()}`;
+    }
+
+    aiSummaryText.textContent = aiSummary;
 
     updateLayoutForOrientation();
     Object.values(forecastCards).forEach(card => card.style.display = '');
     goToDashboard();
+
     addSearchHistory(data.name);
   };
-
-  function calculateTemperatureValues(data) {
-    const isFullData = data.main && data.main.temp !== undefined;
-    const temp = isFullData ? Math.round(data.main.temp) : Math.round((data.temp_min + data.temp_max) / 2);
-    const feelsLike = isFullData ? Math.round(data.main.feels_like) : Math.round(data.feels_like || ((data.temp_min + data.temp_max) / 2));
-    const tempMin = isFullData ? Math.round(data.main.temp_min) : Math.round(data.temp_min);
-    const tempMax = isFullData ? Math.round(data.main.temp_max) : Math.round(data.temp_max);
-    return { temp, feelsLike, tempMin, tempMax };
-  }
-
-
-  async function updateForecast3Hour(cityName) {
-    const forecast3HourData = await fetchForecastData(cityName);
-    if (forecast3HourData?.list) {
-      const forecastList = forecast3HourData.list.slice(0, 3);
-      let forecastHTML = '';
-      forecastList.forEach(forecast => {
-        forecastHTML += createForecastItemHTML(forecast);
-      });
-      elements.forecast3JamContent.innerHTML = forecastHTML;
-      const firstForecast = forecastList[0]; // Use the first forecast for details
-      elements.dataBlockContent.innerHTML = createDataBlockHTML(firstForecast);
-    } else {
-      elements.forecast3JamContent.textContent = "Data belum ada";
-      elements.dataBlockContent.innerHTML = "Data belum ada";
-    }
-  }
-
-  function createForecastItemHTML(forecast) {
-    const time = formatTime(forecast.dt);
-    const tempForecast = Math.round(forecast.main.temp);
-    const iconUrl = getWeatherIcon(forecast.weather[0].icon);
-    return `
-      <div class="forecast-item">
-        <img src="${iconUrl}" alt="${forecast.weather[0].description}" class="forecast-icon">
-        <span>${tempForecast}°C - ${time}</span>
-      </div>
-    `;
-  }
-
-  function createDataBlockHTML(forecast) {
-    return `Max Wind: ${forecast.wind?.speed || ''}m/s<br>Humidity: ${forecast.main?.humidity || ''}%<br>Pressure: ${forecast.main?.pressure || ''}hPa<br>Sunrise: ${formatTime(forecast.sys?.sunrise || 0)}<br>`;
-  }
-
 
   const update5DayForecastCards = (dailyForecasts, weatherData) => {
     const dayNames = ["Hari Ini", "Besok", "Day+2", "Day+3", "Day+4"];
     const today = new Date();
 
+    // Tambahkan data hari ini ke awal array forecast
     dailyForecasts.unshift({
       date: today.toLocaleDateString('en-CA'),
       temp_max: weatherData.main.temp_max,
@@ -546,7 +603,27 @@ function initializeApp() {
     });
 
     for (let i = 0; i < Math.min(dailyForecasts.length, 5); i++) {
-      updateForecastCard(dailyForecasts[i], forecastCards[Object.keys(forecastCards)[i]], forecastCardTextElements[Object.keys(forecastCardTextElements)[i]], dayNames[i], today, i);
+      const forecast = dailyForecasts[i];
+      const cardId = Object.keys(forecastCards)[i];
+      const cardElement = forecastCards[cardId];
+      if (cardId && cardElement) {
+          const cardTextElement = forecastCardTextElements[cardId];
+          const date = new Date(today);
+          date.setDate(today.getDate() + i);
+          const dayName = dayNames[i]; // Memperbaiki penggunaan variabel (sebelumnya dayStr salah)
+          const temp = Math.round(forecast.main.temp_max);
+          const icon = getWeatherIcon(forecast.weather_icon); // Gunakan ikon static untuk 5-day forecast
+          cardTextElement.innerHTML = `
+              <div class="forecast-content">
+                  <div class="forecast-icon-temp">
+                      <img src="${icon}" alt="${forecast.weather_description}" class="forecast-icon">
+                      <span>${temp}°C</span>
+                  </div>
+                  <span>${dayName}</span>
+              </div>
+          `;
+          cardElement.style.display = '';
+      }
     }
 
     for (let i = dailyForecasts.length; i < 5; i++) {
@@ -555,158 +632,189 @@ function initializeApp() {
     }
   };
 
-  function updateForecastCard(forecast, cardElement, textElement, dayName, today, index) {
-    if (!cardElement) return;
-    const date = new Date(today);
-    date.setDate(today.getDate() + index);
-    const temp = Math.round(forecast.main.temp_max);
-    const icon = getWeatherIcon(forecast.weather_icon);
-    textElement.innerHTML = `
-      <div class="forecast-content">
-        <div class="forecast-icon-temp">
-          <img src="${icon}" alt="${forecast.weather_description}" class="forecast-icon">
-          <span>${temp}°C</span>
-        </div>
-        <span>${dayName}</span>
-      </div>
-    `;
-    cardElement.style.display = '';
-  }
-
-
   // --- Initialization and Event Handlers ---
-  async function initializeDashboard(city) {
-    showLoading("Memuat cuaca...");
+  const initializeDashboard = async (city) => {
+    let weatherData, forecast5DayData, aiSummaryTextContent;
+
+    showLoading(); // Tampilkan loading sebelum fetch data
+
     try {
-      const weatherData = await fetchWeatherData(city);
-      const forecast5DayData = await fetchForecastData(city);
+      weatherData = await fetchWeatherData(city);
+      forecast5DayData = await fetchForecastData(city);
+
+      // Fetch AI summary dan proses forecast secara paralel
       const [aiSummary, dailyForecasts] = await Promise.all([
-        fetchAiSummary(weatherData),
-        Promise.resolve(processDailyForecasts(forecast5DayData.list, weatherData))
+          fetchAiSummary(weatherData),
+          Promise.resolve(processDailyForecasts(forecast5DayData.list, weatherData))
       ]);
 
-      weatherDataCache = weatherData;
+      aiSummaryTextContent = aiSummary;
+      weatherDataCache = weatherData; // Simpan data cuaca ke cache
       update5DayForecastCards(dailyForecasts, weatherData);
-      await updateDashboard(weatherData, aiSummary);
+      await updateDashboard(weatherData, aiSummaryTextContent); // Update dashboard dengan data current weather
+
     } catch (error) {
-      console.error("Error initializing dashboard:", error);
+      console.error("Error fetching weather or forecast data:", error);
       showNotification("Gagal mendapatkan data cuaca. Coba lagi nanti.");
+      return;
     } finally {
-      hideLoading();
+      hideLoading(); // Sembunyikan loading indicator
     }
-  }
+  };
 
-  async function handleAutoLocation() {
-    showLoading("Mendapatkan lokasi...");
+  const handleAutoLocation = async () => {
+    showLoading(); // Tampilkan loading sebelum fetch data
+    let weatherData, forecast5DayData, aiSummaryTextContent;
+
     try {
-      const position = await getCurrentLocation();
-      const { latitude: lat, longitude: lon } = position.coords;
-      const weatherData = await fetchWeatherData({ lat, lon });
-      const forecast5DayData = await fetchForecastData({ lat, lon });
+      const position = await new Promise((resolve, reject) => {
+        navigator.geolocation.getCurrentPosition(resolve, reject);
+      });
 
+      const { latitude: lat, longitude: lon } = position.coords;
+      weatherData = await fetchWeatherData({ lat, lon });
+      forecast5DayData = await fetchForecastData({ lat, lon });
+
+      // Fetch AI summary dan proses forecast secara paralel
       const [aiSummary, dailyForecasts] = await Promise.all([
-        fetchAiSummary(weatherData),
-        Promise.resolve(processDailyForecasts(forecast5DayData.list, weatherData))
+          fetchAiSummary(weatherData),
+          Promise.resolve(processDailyForecasts(forecast5DayData.list, weatherData))
       ]);
 
-      weatherDataCache = weatherData;
+      aiSummaryTextContent = aiSummary;
+      weatherDataCache = weatherData; // Simpan data cuaca ke cache
       update5DayForecastCards(dailyForecasts, weatherData);
-      await updateDashboard(weatherData, aiSummary);
+      await updateDashboard(weatherData, aiSummaryTextContent); // Update dashboard dengan data current weather
+
     } catch (error) {
       console.error("Error getting location or weather data:", error);
-      showNotification("Gagal mendapatkan lokasi atau data cuaca. Pastikan lokasi diaktifkan dan coba lagi.");
+      showNotification("Gagal mendapatkan lokasi atau data cuaca. Izinkan akses lokasi dan coba lagi.");
     } finally {
-      hideLoading();
+      hideLoading(); // Sembunyikan loading indicator
     }
-  }
-
-  function getCurrentLocation() {
-    return new Promise((resolve, reject) => {
-      navigator.geolocation.getCurrentPosition(resolve, reject);
-    });
-  }
-
+  };
 
   // --- Event Listeners ---
-  elements.notificationButtonOk.addEventListener('click', hideNotification);
-  elements.blurOverlay.addEventListener('click', hideNotification);
-  elements.loadingButtonOk.addEventListener('click', hideLoading);
-  elements.loadingOverlay.addEventListener('click', hideLoading);
+  notificationButtonOk.addEventListener('click', hideNotification);
+  blurOverlay.addEventListener('click', hideNotification);
+  loadingButtonOk.addEventListener('click', hideLoading);
+  loadingOverlay.addEventListener('click', hideLoading);
 
-  elements.navTitle.addEventListener('click', goToLanding);
-  elements.sidebarToggle.addEventListener('click', () => { elements.sidebar.classList.toggle('show'); });
+  navTitle.addEventListener('click', goToLanding);
+  sidebarToggle.addEventListener('click', () => {
+    sidebar.classList.toggle('show');
+  });
 
-  // --- Search Event Listeners ---
-  attachSearchEventListeners(elements.landingSearch, initializeDashboard);
-  attachSearchEventListeners(elements.dashSearchTop, initializeDashboard);
-  attachSearchEventListeners(elements.dashSearchBottom, initializeDashboard);
+  landingSearch.addEventListener('keypress', async (e) => {
+    if (e.key === 'Enter') await initializeDashboard(landingSearch.value);
+  });
+  dashSearchTop.addEventListener('keypress', async (e) => {
+    if (e.key === 'Enter') {
+      await initializeDashboard(dashSearchTop.value);
+      dashSearchTop.value = '';
+    }
+  });
+  dashSearchBottom.addEventListener('keypress', async (e) => {
+    if (e.key === 'Enter') {
+      await initializeDashboard(dashSearchBottom.value);
+      dashSearchBottom.value = '';
+    }
+  });
 
-  function attachSearchEventListeners(inputElement, searchFunction) {
-    inputElement.addEventListener('keypress', async (e) => {
-      if (e.key === 'Enter') {
-        await searchFunction(inputElement.value);
-        if (inputElement !== elements.landingSearch) { // Clear only dash search bars
-          inputElement.value = '';
-        }
+  // Tambahan event listener pada landingSearch untuk loading
+  landingSearch.addEventListener('keypress', async (e) => {
+    if (e.key === 'Enter') {
+      showLoading("Mencari lokasi...");
+      try {
+        await initializeDashboard(landingSearch.value);
+      } catch (error) {
+        // Tangani error jika perlu
+      } finally {
+        hideLoading();
       }
+    }
+  });
+
+  Object.values(forecastCards).forEach(card => {
+    card.addEventListener('click', async function() {
+      Object.values(forecastCards).forEach(c => c.classList.remove('selected'));
+      this.classList.add('selected');
+      const dayIndex = parseInt(this.dataset.day);
+
+      // Dapatkan data forecast harian yang terpilih
+      const selectedDayData = dailyForecastDataCache[dayIndex];
+
+      // Update tampilan tanggal di kartu utama
+      const selectedDate = new Date(selectedDayData.date);
+      mainGreeting.textContent = `Prakiraan ${selectedDate.toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' })}`;
+
+      // Update dashboard menggunakan data forecast harian
+      await updateDashboard(selectedDayData, aiSummaryText.textContent, dayIndex);
     });
-  }
+  });
 
-  // --- Button Event Listeners ---
-  elements.landingLocateButton.addEventListener('click', handleAutoLocation);
-  elements.landingSearchButton.addEventListener('click', () => initializeDashboard(elements.landingSearch.value));
-  elements.dashLocateTopButton.addEventListener('click', handleAutoLocation);
-  elements.dashSearchTopButton.addEventListener('click', () => { initializeDashboard(elements.dashSearchTop.value); elements.dashSearchTop.value = ''; });
-  elements.dashLocateBottomButton.addEventListener('click', handleAutoLocation);
-  elements.dashSearchBottomButton.addEventListener('click', () => { initializeDashboard(elements.dashSearchBottom.value); elements.dashSearchBottom.value = ''; });
+  landingLocateButton.addEventListener('click', handleAutoLocation);
+  landingSearchButton.addEventListener('click', async () => await initializeDashboard(landingSearch.value));
+  dashLocateTopButton.addEventListener('click', handleAutoLocation);
+  dashSearchTopButton.addEventListener('click', async () => {
+    await initializeDashboard(dashSearchTop.value);
+    dashSearchTop.value = '';
+  });
+  dashLocateBottomButton.addEventListener('click', handleAutoLocation);
+  dashSearchBottomButton.addEventListener('click', async () => {
+    await initializeDashboard(dashSearchBottom.value);
+    dashSearchBottom.value = '';
+  });
 
-  // --- Prevent Default Form Submission ---
-  [elements.landingLocateButton, elements.landingSearchButton, elements.dashLocateTopButton, elements.dashSearchTopButton, elements.dashLocateBottomButton, elements.dashSearchBottomButton].forEach(button => {
+  // Prevent default form submission for buttons inside forms (if any)
+  [landingLocateButton, landingSearchButton, dashLocateTopButton, dashSearchTopButton, dashLocateBottomButton, dashSearchBottomButton].forEach(button => {
     button.addEventListener('click', (event) => event.preventDefault());
   });
 
-  // --- Responsiveness and Sidebar ---
   window.addEventListener('orientationchange', updateLayoutForOrientation);
   window.addEventListener('resize', updateLayoutForOrientation);
-  document.addEventListener('click', handleDocumentClick);
 
-  function handleDocumentClick(event) {
-    if (!elements.sidebar.contains(event.target) && !elements.sidebarToggle.contains(event.target) && elements.sidebar.classList.contains('show')) {
+  // Close sidebar when clicking outside
+  document.addEventListener('click', (event) => {
+    if (!sidebar.contains(event.target) && !sidebarToggle.contains(event.target)) {
       closeSidebar();
     }
-  }
-
-  // --- 5-Day Forecast Card Selection ---
-  Object.values(forecastCards).forEach(card => {
-    card.addEventListener('click', function() {
-      handleForecastCardClick(this);
-    });
   });
 
-  async function handleForecastCardClick(clickedCard) {
-    Object.values(forecastCards).forEach(c => c.classList.remove('selected'));
-    clickedCard.classList.add('selected');
-    const dayIndex = parseInt(clickedCard.dataset.day);
-    const selectedDayData = dailyForecastDataCache[dayIndex];
-    elements.mainGreeting.textContent = `Prakiraan ${new Date(selectedDayData.date).toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' })}`;
-    await updateDashboard(selectedDayData, elements.aiSummaryText.textContent, dayIndex);
-  }
+  // About window event listeners
+  aboutCloseButton.addEventListener('click', hideAbout);
+  aboutOverlay.addEventListener('click', (event) => {
+    if (event.target === aboutOverlay) {
+      hideAbout();
+    }
+  });
+  aboutButton.addEventListener('click', showAbout);
 
+  // Create About content on load
+  createAboutContent();
 
   // --- Initial Setup ---
-  elements.landingGreeting.textContent = `Selamat ${getTimeGreeting()}, Pengunjung`;
+  landingGreeting.textContent = `Selamat ${getTimeGreeting()}, Pengunjung`;
   updateLayoutForOrientation();
-  updateWeatherFacts();
-  adjustLandingHeight();
 
-  // --- Initial Geolocation Check (Once per session) ---
-  if (!localStorage.getItem('geolocation')) {
+  // Cek apakah geolocation sudah pernah dijalankan sebelumnya
+  const geolocationDone = localStorage.getItem('geolocation');
+  if (!geolocationDone) {
     handleAutoLocation();
     localStorage.setItem('geolocation', 'true');
   }
-}
 
-// --- Weather Facts Functionality ---
+});
+
+// Elemen Fakta Cuaca
+const weatherFactsSection = document.getElementById('weather-facts');
+const coordinatesDisplay = document.getElementById('coordinates-display');
+const factCardsContainer = document.getElementById('fact-cards');
+const factPrevButton = document.getElementById('fact-prev');
+const factNextButton = document.getElementById('fact-next');
+let currentFactIndex = 0;
+const numFacts = 15; // Ganti dengan jumlah fakta yang sebenarnya
+
 const weatherFacts = [
   "Hujan tidak selalu berupa air, di Venus hujan berupa asam sulfat.",
   "Petir bisa mencapai suhu hingga 30.000°C, lima kali lebih panas dari permukaan Matahari.",
@@ -724,14 +832,14 @@ const weatherFacts = [
   "Musim panas di planet Uranus berlangsung selama 42 tahun karena kemiringan porosnya.",
   "Hujan katak dan ikan pernah dilaporkan terjadi akibat tornado yang mengangkat hewan dari air."
 ];
-let currentFactIndex = 0;
+
+
 const numCardsToShow = 3;
-const factCardsContainer = document.getElementById('fact-cards');
-const coordinatesDisplay = document.getElementById('coordinates-display');
 
 const updateWeatherFacts = () => {
-  factCardsContainer.classList.remove('slide-in', 'slide-out');
-  factCardsContainer.innerHTML = '';
+  factCardsContainer.classList.remove('slide-in', 'slide-out'); // Remove existing animations
+
+  factCardsContainer.innerHTML = ''; // Clear existing cards
 
   const visibleFacts = weatherFacts.slice(currentFactIndex, currentFactIndex + numCardsToShow);
   visibleFacts.forEach(fact => {
@@ -740,27 +848,34 @@ const updateWeatherFacts = () => {
     factCard.textContent = fact;
     factCardsContainer.appendChild(factCard);
   });
+
+  // Add animation class after content is updated
   factCardsContainer.classList.add('slide-in');
 };
 
-document.getElementById('fact-prev').addEventListener('click', () => {
+// Improved animation using CSS transitions and transforms
+factPrevButton.addEventListener('click', () => {
   currentFactIndex = Math.max(0, currentFactIndex - numCardsToShow);
   updateWeatherFacts();
 });
-
-document.getElementById('fact-next').addEventListener('click', () => {
-  currentFactIndex = Math.min(weatherFacts.length - numCardsToShow, currentFactIndex + numCardsToShow);
+factNextButton.addEventListener('click', () => {
+  currentFactIndex = Math.min(numFacts - numCardsToShow, currentFactIndex + numCardsToShow);
   updateWeatherFacts();
 });
 
+
 const updateCoordinates = (data) => {
-  coordinatesDisplay.textContent = data?.coord ? `Koordinat Cuaca: [${data.coord.lat.toFixed(4)}, ${data.coord.lon.toFixed(4)}]` : "Koordinat Cuaca: Tidak tersedia";
+  if (data && data.coord) {
+    coordinatesDisplay.textContent = `Koordinat Cuaca: [${data.coord.lat.toFixed(4)}, ${data.coord.lon.toFixed(4)}]`;
+  } else {
+    coordinatesDisplay.textContent = "Koordinat Cuaca: Tidak tersedia";
+  }
 };
 
-// --- Landing Page Height Adjustment ---
 const adjustLandingHeight = () => {
   const landingContent = document.getElementById('landing-content');
-  landingContent.style.minHeight = window.innerHeight + 'px'; // Use minHeight to avoid content cutoff
+  landingContent.style.maxHeight = window.innerHeight + 'px'; // Adjust to viewport height
 };
 
-window.addEventListener('resize', adjustLandingHeight);
+window.addEventListener('resize', adjustLandingHeight); // Call on window resize
+adjustLandingHeight(); // Call on page load
