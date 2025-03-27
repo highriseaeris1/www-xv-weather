@@ -771,7 +771,7 @@ document.addEventListener('DOMContentLoaded', () => {
   // >>> DEFINE FUNCTIONS FIRST <<<
   const generateAboutTentang = () => `
     <div class="about-section">
-        <p>Xv Weather adalah aplikasi cuaca berbasis web yang sederhana namun canggih, menampilkan informasi cuaca saat ini dan prakiraan dengan data dari OpenWeatherMap. Dibangun hanya dengan HTML, CSS, dan JavaScript serta menggunakan Node.js di backend, aplikasi ini bisa otomatis mendeteksi lokasi pengguna, menyesuaikan tema terang/gelap berdasarkan sistem, dan menampilkan koordinat lokasi. Dilengkapi juga dengan ringkasan cuaca berbasis AI dari Google Gemini serta fakta-fakta cuaca menarik.</p>
+        <p>Xv Weather, atau bisa disebut juga <i>Ximvle Weather</i>, adalah aplikasi cuaca berbasis web yang sederhana namun canggih, menampilkan informasi cuaca saat ini dan prakiraan dengan data dari OpenWeatherMap. Dibangun hanya dengan HTML, CSS, dan JavaScript serta menggunakan Node.js di backend, aplikasi ini bisa otomatis mendeteksi lokasi pengguna, menyesuaikan tema terang/gelap berdasarkan sistem, dan menampilkan koordinat lokasi. Dilengkapi juga dengan ringkasan cuaca berbasis AI dari Google Gemini serta fakta-fakta cuaca menarik.</p>
         <p>Aplikasi ini menggunakan data dari <a href="https://openweathermap.org/" target="_blank" rel="noopener noreferrer">OpenWeatherMap API</a> dan model AI <a href="https://gemini.google.com/" target="_blank" rel="noopener noreferrer">Google Gemini</a>.</p>
     </div>`;
 

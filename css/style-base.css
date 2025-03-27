@@ -480,11 +480,11 @@ nav {
     #forecast-row         { grid-area: five; }
     #weather-facts        { grid-area: facts; }
   
-        /* Pastikan container #forecast-row adalah grid */
+    /* Pastikan container #forecast-row adalah grid */
     #forecast-row {
         display: grid !important;
-        grid-template-columns: 1fr 1fr;     /* 2 kolom */
-        grid-template-rows: auto auto auto; /* 3 baris */
+        grid-template-columns: 1fr 1fr !important;     /* 2 kolom */
+        grid-template-rows: auto auto auto !important; /* 3 baris */
         gap: 10px;
         /* Jika sebelumnya #forecast-row punya display:flex, 
         ini akan menimpanya */
@@ -493,8 +493,9 @@ nav {
     /* Override .small-forecast atau .weather-card 
         yang mungkin pakai flex/inline-block */
     .small-forecast, .weather-card {
+        box-sizing: border-box !important;
         display: block !important; 
-        width: 100% !important;
+        width: auto !important;
     }
 
     /* Hari Ini di baris 1, melebar 2 kolom */
@@ -526,6 +527,7 @@ nav {
         grid-column: 2;
         grid-row: 3;
     }
+    
     }
   
     .desktop-only {
@@ -534,6 +536,25 @@ nav {
     .mobile-only {
       display: flex !important;
     }
+
+/* Pastikan desktop menampilkan kartu fakta secara horizontal */
+@media (min-width: 769px) {
+    #fact-container {
+      display: flex;
+      flex-direction: row;
+      flex-wrap: nowrap; /* agar tidak terbungkus ke baris berikutnya */
+      justify-content: center;
+      gap: 15px;
+    }
+    
+    /* Boleh atur ulang fact-card agar lebar tidak terlalu besar */
+    .fact-card {
+      flex: 0 0 auto;      /* Supaya tidak melebar penuh */
+      max-width: 250px;    /* Sesuaikan agar 3 kartu muat dalam satu baris */
+      min-width: 200px;
+    }
+  }
+  
 
 /* Weather Cards */
 .weather-card {
