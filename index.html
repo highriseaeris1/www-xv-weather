@@ -2,6 +2,7 @@
 <html lang="id">
 <head>
   <meta charset="UTF-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   
   <!-- Prevent indexing by search engines -->
@@ -11,8 +12,19 @@
   <meta name="referrer" content="no-referrer">
   <meta http-equiv="X-Content-Type-Options" content="nosniff">
   <meta http-equiv="Permissions-Policy" content="geolocation=(), microphone=(), camera=()">
-  <!-- Example Content Security Policy (adjust as needed) -->
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://fonts.googleapis.com; style-src 'self' https://fonts.googleapis.com;">
+  <meta name="format-detection" content="telephone=no">
+  
+  <!-- Content Security Policy: adjust as needed -->
+  <meta http-equiv="Content-Security-Policy" content="
+    default-src 'self';
+    script-src 'self' https://fonts.googleapis.com;
+    style-src 'self' 'unsafe-inline' https://fonts.googleapis.com;
+    font-src 'self' https://fonts.gstatic.com;
+    object-src 'none';
+    base-uri 'self';
+    form-action 'self';
+    frame-ancestors 'none';
+    upgrade-insecure-requests">
   
   <!-- Description for link embeds -->
   <meta name="description" content="Simple weather app powered by OpenWeatherMap and Gemini API">
@@ -73,56 +85,56 @@
   <!-- LANDING SECTION -->
   <section id="landing" class="active animate-fade-in">
     <div id="landing-container">
-        <div id="landing-content">
-            <img src="assets/cloud.png" alt="Weather Cloud" class="cloud-logo" />
-            <h1 id="landing-greeting">Selamat,</h1>
-            <p>Ingin tau cuaca hari ini?</p>
-            <div class="search-container landing-search-container">
-                <input
-                  type="text"
-                  id="landing-search"
-                  placeholder="Masukkan nama kota..."
-                  aria-label="City Search Input"
-                />
-                <button id="landing-search-button" class="search-button icon-button" aria-label="Search City">
-                    <i class="material-icons">search</i>
-                </button>
-                <button id="landing-locate-button" class="locate-button icon-button" aria-label="Locate Me">
-                    <i class="material-icons">location_on</i>
-                </button>
-            </div>
-        </div>
-        <div id="landing-powered-by">
-            <div class="powered-by">
-                <p>Powered by</p>
-                <div class="logo-container">
-                    <img src="assets/logo1.png" alt="Google Gemini">
-                    <img src="assets/logo2.png" alt="OpenWeatherMap">
-                </div>
-            </div>
-        </div>
-    </div>
-</section>
-
-  <!-- DASHBOARD SECTION -->
-  <section id="dashboard" class="hidden"> <!-- Start hidden -->
-     <!-- Search bar di dashboard (atas - hanya mobile) -->
-     <div id="dash-search-bar-top" class="mobile-only">
-        <div class="search-container dash-search-top-container">
+      <div id="landing-content">
+        <img src="assets/cloud.png" alt="Weather Cloud" class="cloud-logo" />
+        <h1 id="landing-greeting">Selamat,</h1>
+        <p>Ingin tau cuaca hari ini?</p>
+        <div class="search-container landing-search-container">
           <input
             type="text"
-            id="dash-search-top"
-            placeholder="Cari info kota lain..."
-            aria-label="Search Other City (Mobile)"
+            id="landing-search"
+            placeholder="Masukkan nama kota..."
+            aria-label="City Search Input"
           />
-          <button id="dash-search-top-button" class="search-button icon-button" aria-label="Search City (Mobile)">
+          <button id="landing-search-button" class="search-button icon-button" aria-label="Search City">
             <i class="material-icons">search</i>
           </button>
-          <button id="dash-locate-top-button" class="locate-button icon-button" aria-label="Locate Me (Mobile)">
+          <button id="landing-locate-button" class="locate-button icon-button" aria-label="Locate Me">
             <i class="material-icons">location_on</i>
           </button>
         </div>
       </div>
+      <div id="landing-powered-by">
+        <div class="powered-by">
+          <p>Powered by</p>
+          <div class="logo-container">
+            <img src="assets/logo1.png" alt="Google Gemini">
+            <img src="assets/logo2.png" alt="OpenWeatherMap">
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DASHBOARD SECTION -->
+  <section id="dashboard" class="hidden"> <!-- Start hidden -->
+    <!-- Search bar di dashboard (atas - hanya mobile) -->
+    <div id="dash-search-bar-top" class="mobile-only">
+      <div class="search-container dash-search-top-container">
+        <input
+          type="text"
+          id="dash-search-top"
+          placeholder="Cari info kota lain..."
+          aria-label="Search Other City (Mobile)"
+        />
+        <button id="dash-search-top-button" class="search-button icon-button" aria-label="Search City (Mobile)">
+          <i class="material-icons">search</i>
+        </button>
+        <button id="dash-locate-top-button" class="locate-button icon-button" aria-label="Locate Me (Mobile)">
+          <i class="material-icons">location_on</i>
+        </button>
+      </div>
+    </div>
     <div id="dashboard-content">
       <!-- Main Card -->
       <div class="weather-card big-card animate-pop-in" id="main-weather-card" style="--delay: 0.1s;">
@@ -185,13 +197,13 @@
       <!-- Search bar di dashboard (bawah - non-mobile) -->
       <div id="dash-search-bar-bottom" class="desktop-only animate-pop-in" style="--delay: 0.5s;">
         <div class="search-container extended-search-container dash-search-bottom-container">
-         <input
-           type="text"
-           class="extended-search-bar"
-           id="dash-search-bottom"
-           placeholder="Cari info kota lain..."
-           aria-label="Search Other City"
-         />
+          <input
+            type="text"
+            class="extended-search-bar"
+            id="dash-search-bottom"
+            placeholder="Cari info kota lain..."
+            aria-label="Search Other City"
+          />
           <button id="dash-search-bottom-button" class="search-button icon-button" aria-label="Search City">
             <i class="material-icons">search</i>
           </button>
@@ -239,7 +251,7 @@
 
     <!-- LOADING WINDOW -->
     <div id="loading-window" class="overlay-window hidden"> <!-- Start hidden -->
-       <div class="loading-spinner"></div>
+      <div class="loading-spinner"></div>
       <p id="loading-message" class="overlay-message">Mendapatkan lokasi...</p>
       <!-- No OK button for loading -->
     </div>
@@ -247,22 +259,22 @@
 
   <!-- ABOUT WINDOW -->
   <div id="about-overlay" class="overlay-container hidden"> <!-- Start hidden -->
-      <div class="overlay-backdrop"></div> <!-- Blurred background -->
-      <div id="about-window" class="overlay-window about-window"> <!-- Animation handled by container -->
-          <button id="about-close" class="about-close icon-button" aria-label="Close About Window">
-              <i class="material-icons">close</i>
-          </button>
-          <div id="about-header">
-              <h2>Tentang</h2>
-              <div id="about-tabs">
-                  <!-- Tabs will be generated here -->
-              </div>
-          </div>
-          <div id="about-content-area">
-              <!-- Content will be loaded here -->
-              <div class="loading-spinner-small"></div><p>Memuat...</p>
-          </div>
+    <div class="overlay-backdrop"></div> <!-- Blurred background -->
+    <div id="about-window" class="overlay-window about-window"> <!-- Animation handled by container -->
+      <button id="about-close" class="about-close icon-button" aria-label="Close About Window">
+        <i class="material-icons">close</i>
+      </button>
+      <div id="about-header">
+        <h2>Tentang</h2>
+        <div id="about-tabs">
+          <!-- Tabs will be generated here -->
+        </div>
       </div>
+      <div id="about-content-area">
+        <!-- Content will be loaded here -->
+        <div class="loading-spinner-small"></div><p>Memuat...</p>
+      </div>
+    </div>
   </div>
 
   <script src="js/script.js"></script>
