@@ -5,14 +5,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="robots" content="noindex, nofollow">
   <meta name="referrer" content="no-referrer">
-  <meta http-equiv="X-Frame-Options" content="DENY">
   <meta http-equiv="X-Content-Type-Options" content="nosniff">
   <meta http-equiv="Permissions-Policy" content="geolocation=(), microphone=(), camera=()">
   <title>Xv Weather</title>
   <!-- Google Sans -->
   <link
     rel="stylesheet"
-    href="https://fonts.googleapis.com/css2?family=Google+Sans&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500&display=swap"
   />
   <!-- Material Icons -->
   <link
@@ -20,201 +19,237 @@
     href="https://fonts.googleapis.com/icon?family=Material+Icons"
   />
   <link rel="icon" href="favicon.ico" id="dynamic-favicon" />
-  <link rel="stylesheet" href="css/style-light.css" />
-  <link rel="stylesheet" href="css/style-dark.css" media="(prefers-color-scheme: dark)" />
+  <!-- Theme Stylesheets -->
+  <link rel="stylesheet" href="css/style-light.css" id="light-theme-style" />
+  <link rel="stylesheet" href="css/style-dark.css" id="dark-theme-style" disabled />
+  <!-- Base Stylesheet (Loaded last to potentially override themes if needed, though variables are preferred) -->
+  <!-- style-base.css is imported within light/dark files now -->
 </head>
 <body>
 
   <!-- NAVIGATION BAR -->
   <nav>
     <div id="nav-left">
-      <button id="nav-sidebar-toggle" class="nav-link"><i class="material-icons">menu</i></button>
+      <button id="nav-sidebar-toggle" class="nav-link icon-button" aria-label="Toggle Sidebar">
+        <i class="material-icons">menu</i>
+      </button>
       <span id="nav-title" class="nav-link">Xv Weather</span>
     </div>
     <div id="nav-right">
-      <button id="theme-toggle" class="nav-link"><i class="material-icons">brightness_4</i></button>
-      <button id="about-button" class="nav-link"><i class="material-icons">info</i></button> </div>
+      <button id="theme-toggle" class="nav-link icon-button" aria-label="Toggle Theme">
+        <!-- Icon set by JS -->
+        <i class="material-icons">brightness_auto</i>
+      </button>
+      <button id="about-button" class="nav-link icon-button" aria-label="About">
+        <i class="material-icons">info</i>
+      </button>
+    </div>
   </nav>
 
   <!-- SIDEBAR -->
-  <aside id="sidebar" class="sidebar hidden">
+  <aside id="sidebar" class="sidebar"> <!-- Start hidden via CSS transform -->
     <div id="sidebar-content">
       <h2>Riwayat Pencarian</h2>
-      <p class="search-history-instruction">Klik kiri untuk membuka, klik kanan untuk menghapus. Mobile, long-press untuk menghapus</p>
+      <p class="search-history-instruction">Klik untuk membuka, klik kanan/long-press untuk menghapus.</p>
       <ul id="search-history"></ul>
     </div>
   </aside>
 
   <!-- LANDING SECTION -->
-  <section id="landing">
-    <div id="landing-content">
-      <div style="height: 30px;"></div>  <!-- Added empty div for spacing -->
-      <img src="assets/cloud.png" alt="Weather" class="cloud-logo" />
-      <h1 id="landing-greeting">Selamat,</h1>
-      <p>Ingin tau cuaca hari ini?</p>
-      <div class="search-container landing-search-container"> <!-- Added class landing-search-container -->
-        <input
-          type="text"
-          id="landing-search"
-          placeholder="Masukkan nama kota..."
-        />
-        <button id="landing-search-button" class="search-button"><i class="material-icons">search</i></button>
-        <button id="landing-locate-button" class="locate-button"><i class="material-icons">location_on</i></button>
-      </div>
+  <section id="landing" class="active animate-fade-in">
+    <div id="landing-container">
+        <div id="landing-content">
+            <img src="assets/cloud.png" alt="Weather Cloud" class="cloud-logo" />
+            <h1 id="landing-greeting">Selamat,</h1>
+            <p>Ingin tau cuaca hari ini?</p>
+            <div class="search-container landing-search-container">
+                <input
+                  type="text"
+                  id="landing-search"
+                  placeholder="Masukkan nama kota..."
+                  aria-label="City Search Input"
+                />
+                <button id="landing-search-button" class="search-button icon-button" aria-label="Search City">
+                    <i class="material-icons">search</i>
+                </button>
+                <button id="landing-locate-button" class="locate-button icon-button" aria-label="Locate Me">
+                    <i class="material-icons">location_on</i>
+                </button>
+            </div>
+        </div>
+        <div id="landing-powered-by">
+            <div class="powered-by">
+                <p>Powered by</p>
+                <div class="logo-container">
+                    <img src="assets/logo1.png" alt="Google Gemini">
+                    <img src="assets/logo2.png" alt="OpenWeatherMap">
+                </div>
+            </div>
+        </div>
     </div>
-  </section>
-  
-  <div id="landing-powered-by">  <!-- Added this div -->
-    <div class="powered-by">
-      <p>Powered by</p>
-      <div class="logo-container">
-        <img src="assets/logo1.png" alt="Google Gemini">
-        <img src="assets/logo2.png" alt="OpenWeatherMap">
-      </div>
-    </div>
-  </div> 
-  
+</section>
+
 
   <!-- DASHBOARD SECTION -->
-  <section id="dashboard" class="hidden">
-    <div id="dashboard-content">
-      <!-- Search bar di dashboard (atas) -->
-      <div id="dash-search-bar-top">
-        <div class="search-container dash-search-top-container"> <!-- Added class dash-search-top-container -->
+  <section id="dashboard" class="hidden"> <!-- Start hidden -->
+     <!-- Search bar di dashboard (atas - hanya mobile) -->
+     <div id="dash-search-bar-top" class="mobile-only">
+        <div class="search-container dash-search-top-container">
           <input
             type="text"
             id="dash-search-top"
             placeholder="Cari info kota lain..."
+            aria-label="Search Other City (Mobile)"
           />
-          <button id="dash-search-top-button" class="search-button"><i class="material-icons">search</i></button>
-          <button id="dash-locate-top-button" class="locate-button"><i class="material-icons">location_on</i></button>
+          <button id="dash-search-top-button" class="search-button icon-button" aria-label="Search City (Mobile)">
+            <i class="material-icons">search</i>
+          </button>
+          <button id="dash-locate-top-button" class="locate-button icon-button" aria-label="Locate Me (Mobile)">
+            <i class="material-icons">location_on</i>
+          </button>
         </div>
       </div>
-      <!-- Main Card (2 baris di kolom kiri) -->
-      <div class="weather-card big-card" id="main-weather-card">
+    <div id="dashboard-content">
+      <!-- Main Card -->
+      <div class="weather-card big-card animate-pop-in" id="main-weather-card" style="--delay: 0.1s;">
         <h2 class="main-greeting">Selamat Siang</h2>
-        <h3 class="main-location">Cuaca di Jakarta:</h3>
+        <h3 class="main-location">Cuaca di --</h3>
         <div class="main-temp-row">
-          <span class="material-icons main-temp-icon">cloud</span>
-          <span class="main-temp"></span>
+          <span class="main-temp-icon"><img src="assets/static/cloudy.svg" alt="Weather Icon" class="weather-icon-main"></span>
+          <span class="main-temp">--°C</span>
         </div>
-        <p class="feels-minmax"></p>
-        <p class="feels-minmax"></p>
+        <p class="feels-minmax">Terasa seperti: --°C</p>
+        <p class="feels-minmax">Rendah --°C, Tinggi --°C</p>
       </div>
 
       <!-- Forecast 3-jam -->
-      <div class="weather-card" id="forecast-3jam">
+      <div class="weather-card animate-pop-in" id="forecast-3jam" style="--delay: 0.2s;">
         <div class="forecast-data-header">
           <h4 class="header-left">Perkiraan 3-jam</h4>
           <h4 class="header-right">Detail Tambahan</h4>
         </div>
         <div class="forecast-data-content">
           <div class="forecast-block">
-            <!-- Forecast items will be placed here by script.js -->
+            <p>Memuat...</p>
           </div>
           <div class="data-block">
-            <p>
-            </p>
+            <p>Memuat...</p>
           </div>
         </div>
       </div>
 
       <!-- AI Summary -->
-      <div class="weather-card" id="ai-summary">
+      <div class="weather-card animate-pop-in" id="ai-summary" style="--delay: 0.3s;">
         <h3>AI Summary ✦</h3>
-        <p>Belum ada AI summary tentang cuaca</p>
+        <p>Memuat ringkasan AI...</p>
       </div>
 
       <!-- 5-day forecast -->
-      <div id="forecast-row">
-        <div class="weather-card clickable small-forecast selected" id="forecast-hari-ini" data-day="0" style="margin-left: 0;">
+      <div id="forecast-row" class="animate-pop-in" style="--delay: 0.4s;">
+        <div class="weather-card clickable small-forecast selected" id="forecast-hari-ini" data-day="0">
           <h3>Hari Ini</h3>
-          <p id="forecast-hari-ini-text"></p>
+          <div id="forecast-hari-ini-text" class="forecast-card-content"><p>Memuat...</p></div>
         </div>
         <div class="weather-card clickable small-forecast" id="forecast-besok" data-day="1">
           <h3>Besok</h3>
-          <p id="forecast-besok-text"></p>
+          <div id="forecast-besok-text" class="forecast-card-content"><p>Memuat...</p></div>
         </div>
         <div class="weather-card clickable small-forecast" id="forecast-lainnya-1" data-day="2">
-          <h3>Hari ke-3</h3>
-          <p id="forecast-lainnya-1-text"></p>
+          <h3 class="day-dynamic">Hari ke-3</h3>
+          <div id="forecast-lainnya-1-text" class="forecast-card-content"><p>Memuat...</p></div>
         </div>
         <div class="weather-card clickable small-forecast" id="forecast-lainnya-2" data-day="3">
-          <h3>Hari ke-4</h3>
-          <p id="forecast-lainnya-2-text"></p>
+          <h3 class="day-dynamic">Hari ke-4</h3>
+          <div id="forecast-lainnya-2-text" class="forecast-card-content"><p>Memuat...</p></div>
         </div>
         <div class="weather-card clickable small-forecast" id="forecast-lainnya-3" data-day="4">
-          <h3>Hari ke-5</h3>
-          <p id="forecast-lainnya-3-text"></p>
+          <h3 class="day-dynamic">Hari ke-5</h3>
+          <div id="forecast-lainnya-3-text" class="forecast-card-content"><p>Memuat...</p></div>
         </div>
       </div>
 
-      <!-- Search bar di dashboard (bawah) -->
-      <div id="dash-search-bar-bottom">
-        <div class="search-container extended-search-container dash-search-bottom-container"> <!-- Added class dash-search-bottom-container -->
+      <!-- Search bar di dashboard (bawah - non-mobile) -->
+      <div id="dash-search-bar-bottom" class="desktop-only animate-pop-in" style="--delay: 0.5s;">
+        <div class="search-container extended-search-container dash-search-bottom-container">
          <input
-           style="border-radius: 25px; padding-left: 15px; padding-right: 15px;"
            type="text"
-           class="extended-search-bar" /* Class tambahan untuk styling lebih lanjut jika perlu */
+           class="extended-search-bar"
            id="dash-search-bottom"
            placeholder="Cari info kota lain..."
+           aria-label="Search Other City"
          />
-          <button id="dash-search-bottom-button" class="search-button"><i class="material-icons">search</i></button>
-          <button id="dash-locate-bottom-button" class="locate-button"><i class="material-icons">location_on</i></button>
+          <button id="dash-search-bottom-button" class="search-button icon-button" aria-label="Search City">
+            <i class="material-icons">search</i>
+          </button>
+          <button id="dash-locate-bottom-button" class="locate-button icon-button" aria-label="Locate Me">
+            <i class="material-icons">location_on</i>
+          </button>
         </div>
       </div>
 
-    <!-- Fakta Cuaca Section -->
-    <div id="weather-facts" class="weather-card">
-      <h3>Fakta Cuaca</h3>
-      <p id="coordinates-display"></p>
-      <div id="fact-controls">
-        <button id="fact-prev" class="fact-button"><i class="material-icons">chevron_left</i></button>
-        <button id="fact-next" class="fact-button"><i class="material-icons">chevron_right</i></button>
-      </div>
-      <div id="fact-container">
-        <div id="fact-cards">
-          <div class="fact-card">Fakta 1 (Placeholder)</div>
-          <div class="fact-card">Fakta 2 (Placeholder)</div>
-          <div class="fact-card">Fakta 3 (Placeholder)</div>
+      <!-- Fakta Cuaca Section -->
+      <div id="weather-facts" class="animate-pop-in" style="--delay: 0.6s;">
+        <h3>Fakta Cuaca</h3>
+        <p id="coordinates-display">Koordinat: --, --</p>
+        <div id="fact-controls">
+          <button id="fact-prev" class="fact-button icon-button" aria-label="Previous Fact" disabled>
+            <i class="material-icons">chevron_left</i>
+          </button>
+          <button id="fact-next" class="fact-button icon-button" aria-label="Next Fact">
+            <i class="material-icons">chevron_right</i>
+          </button>
+        </div>
+        <div id="fact-container">
+          <div id="fact-cards">
+            <!-- Fact cards will be dynamically loaded here -->
+            <div class="fact-card">Memuat fakta...</div>
+            <div class="fact-card">Memuat fakta...</div>
+            <div class="fact-card">Memuat fakta...</div>
+          </div>
         </div>
       </div>
-    </div>
-
-    <!-- Spacer untuk memberi jarak setelah Fakta Cuaca -->
-    <div style="height: 30px;"></div>
-  </div>
+    </div> <!-- End #dashboard-content -->
+    <div style="height: 30px;"></div> <!-- Spacer -->
   </section>
 
-  <!-- FLOATING NOTIFICATION WINDOW -->
-  <div id="notification-overlay" class="notification-overlay hidden">
-    <div id="notification-window" class="notification-window">
+  <!-- FLOATING NOTIFICATION / LOADING OVERLAY -->
+  <div id="overlay-container" class="overlay-container hidden"> <!-- Start hidden -->
+    <div class="overlay-backdrop"></div> <!-- Blurred background -->
+
+    <!-- NOTIFICATION WINDOW -->
+    <div id="notification-window" class="overlay-window hidden"> <!-- Start hidden -->
       <i class="material-icons notification-icon">info_outline</i>
-      <p id="notification-message" class="notification-message"></p>
-      <button id="notification-button-ok" class="notification-button">Ya</button>
+      <p id="notification-message" class="overlay-message"></p>
+      <button id="notification-button-ok" class="overlay-button">Oke</button>
+    </div>
+
+    <!-- LOADING WINDOW -->
+    <div id="loading-window" class="overlay-window hidden"> <!-- Start hidden -->
+       <div class="loading-spinner"></div>
+      <p id="loading-message" class="overlay-message">Mendapatkan lokasi...</p>
+      <!-- No OK button for loading -->
     </div>
   </div>
 
-  <!-- BLUR OVERLAY -->
-  <div id="blur-overlay" class="blur-overlay hidden"></div>
-
-  <!-- LOADING NOTIFICATION WINDOW -->
-  <div id="loading-overlay" class="notification-overlay hidden">
-    <div id="loading-window" class="loading-window">
-      <i class="material-icons loading-icon">hourglass_empty</i>
-      <p id="loading-message" class="notification-message">Mendapatkan lokasi...</p>
-      <button id="loading-button-ok" class="loading-button">Oke</button>
-    </div>
-  </div>
 
   <!-- ABOUT WINDOW -->
-  <div id="about-overlay" class="about-overlay hidden">
-    <div id="about-window" class="about-window">
-      <button id="about-close" class="about-close"><i class="material-icons">close</i></button>
-      <div id="about-content">
-        <!-- Content will be loaded here -->
+  <div id="about-overlay" class="overlay-container hidden"> <!-- Start hidden -->
+      <div class="overlay-backdrop"></div> <!-- Blurred background -->
+      <div id="about-window" class="overlay-window about-window"> <!-- Animation handled by container -->
+          <button id="about-close" class="about-close icon-button" aria-label="Close About Window">
+              <i class="material-icons">close</i>
+          </button>
+          <div id="about-header">
+              <h2>Tentang Xv Weather</h2>
+              <div id="about-tabs">
+                  <!-- Tabs will be generated here -->
+              </div>
+          </div>
+          <div id="about-content-area">
+              <!-- Content will be loaded here -->
+              <div class="loading-spinner-small"></div><p>Memuat...</p>
+          </div>
       </div>
-    </div>
   </div>
 
 
