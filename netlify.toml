@@ -10,3 +10,8 @@
 [[proxy]]
   path = "/api/*" # Proxy requests to /api to the functions
   target = "/.netlify/functions/:splat"
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"
