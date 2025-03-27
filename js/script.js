@@ -771,41 +771,41 @@ document.addEventListener('DOMContentLoaded', () => {
   // >>> DEFINE FUNCTIONS FIRST <<<
   const generateAboutTentang = () => `
     <div class="about-section">
-        <h2>Tentang Xv Weather</h2>
-        <p>Xv Weather adalah aplikasi cuaca sederhana yang menampilkan informasi cuaca saat ini dan prakiraan untuk lokasi yang Anda pilih.</p>
-        <p>Fitur Utama:</p>
-        <ul>
-            <li>Pencarian cuaca berdasarkan nama kota.</li>
-            <li>Deteksi lokasi otomatis menggunakan geolokasi browser.</li>
-            <li>Tampilan cuaca saat ini (suhu, terasa seperti, ikon, deskripsi).</li>
-            <li>Prakiraan cuaca 3 jam ke depan.</li>
-            <li>Prakiraan cuaca harian untuk 5 hari ke depan.</li>
-            <li>Ringkasan cuaca berbasis AI (didukung oleh Google Gemini).</li>
-            <li>Fakta menarik seputar cuaca.</li>
-            <li>Pilihan tema (Terang, Gelap, Otomatis Sistem).</li>
-            <li>Riwayat pencarian lokasi.</li>
-        </ul>
+        <p>Xv Weather adalah aplikasi cuaca berbasis web yang sederhana namun canggih, menampilkan informasi cuaca saat ini dan prakiraan dengan data dari OpenWeatherMap. Dibangun hanya dengan HTML, CSS, dan JavaScript serta menggunakan Node.js di backend, aplikasi ini bisa otomatis mendeteksi lokasi pengguna, menyesuaikan tema terang/gelap berdasarkan sistem, dan menampilkan koordinat lokasi. Dilengkapi juga dengan ringkasan cuaca berbasis AI dari Google Gemini serta fakta-fakta cuaca menarik.</p>
         <p>Aplikasi ini menggunakan data dari <a href="https://openweathermap.org/" target="_blank" rel="noopener noreferrer">OpenWeatherMap API</a> dan model AI <a href="https://gemini.google.com/" target="_blank" rel="noopener noreferrer">Google Gemini</a>.</p>
     </div>`;
 
   const generateAboutPembuat = () => `
-    <div class="about-section pembuat-section">
+        <div class="about-section pembuat-section" style="text-align: center;">
         <h2>Tim Pembuat</h2>
         <div class="main-maker">
-            <img src="[REDACTED]" alt="[REDACTED]" class="profile-pic">
-            <h3>[REDACTED]</h3>
-            <p class="small-text">Pengembang Utama</p>
-            <p><a href="https://[REDACTED]" target="_blank" rel="noopener noreferrer">GitHub</a> | <a href="https://www.linkedin.com/in/[REDACTED]/" target="_blank" rel="noopener noreferrer">LinkedIn</a></p>
+            <img src="assets/profile1.jpg" alt="Qxnclst" class="profile-pic">
+            <h3>Qxnclst</h3>
+            <p class="small-text">Full-stack Code & Design</p>
+            <p><a href="https://github.com/[REDACTED]" target="_blank" rel="noopener noreferrer">GitHub</a>
         </div>
-        <hr style="width:80%; margin: 20px 0;">
-        <h3>Kontributor & Inspirasi</h3>
+        <!-- Dua profil tambahan saling bersebelahan -->
+        <div class="profile-row" style="display: flex; justify-content: center; align-items: center; margin-top: 20px;">
+            <div class="maker" style="margin: 0 10px;">
+                <img src="assets/profile2.jpg" alt="Red" class="profile-pic">
+                <h3>Red</h3>
+                <p class="small-text">Brainstormer</p>
+            </div>
+            <div class="maker" style="margin: 0 10px;">
+                <img src="assets/profile3.jpg" alt="Noot" class="profile-pic">
+                <h3>Noot</h3>
+                <p class="small-text">Documentation</p>
+            </div>
+        </div>
+        <h3 style="margin-top: 30px;">Kontributor & Inspirasi</h3>
         <div class="maker-grid">
             <div class="maker">
-                <p>Terima kasih kepada komunitas open-source dan para pengembang yang karyanya menjadi inspirasi.</p>
-                </div>
+                <p>Terima kasih kepada Makin-Things dari GitHub untuk icon cuaca yang digunakan.</p>
+            </div>
         </div>
-         <p style="margin-top: 20px; font-size: 0.9em; text-align: center;">Ingin berkontribusi? Cek repositori di GitHub!</p>
-    </div>`;
+        <p style="margin-top: 20px; font-size: 0.9em;">Made with <3 by Xv</p>
+    </div>
+    `;
 
    // >>> NOW DEFINE THE CONFIG ARRAY <<<
    const aboutTabsConfig = [

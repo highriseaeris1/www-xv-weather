@@ -480,47 +480,52 @@ nav {
     #forecast-row         { grid-area: five; }
     #weather-facts        { grid-area: facts; }
   
+        /* Pastikan container #forecast-row adalah grid */
     #forecast-row {
-        display: grid;
-        /* 2 kolom, 3 baris */
-        grid-template-columns: 1fr 1fr;
-        grid-template-rows: auto auto auto;
+        display: grid !important;
+        grid-template-columns: 1fr 1fr;     /* 2 kolom */
+        grid-template-rows: auto auto auto; /* 3 baris */
         gap: 10px;
-        /* Opsional: jika mau menengahkan isi cell:
-           place-items: center; 
-           (tetapi biasanya text di-left align) */
-      }
-    
-      /* Misalnya ID-nya: #forecast-day1, #forecast-day2, dst. */
-      /* Hari 1 di baris pertama, kolom pertama */
-      #forecast-day1 {
-        grid-column: 1;    /* kolom pertama */
-        grid-row: 1;       /* baris pertama */
-      }
-    
-      /* Hari 2 di baris kedua, kolom pertama */
-      #forecast-day2 {
+        /* Jika sebelumnya #forecast-row punya display:flex, 
+        ini akan menimpanya */
+    }
+
+    /* Override .small-forecast atau .weather-card 
+        yang mungkin pakai flex/inline-block */
+    .small-forecast, .weather-card {
+        display: block !important; 
+        width: 100% !important;
+    }
+
+    /* Hari Ini di baris 1, melebar 2 kolom */
+    #forecast-hari-ini {
+        grid-column: 1 / span 2;
+        grid-row: 1;
+    }
+
+    /* Besok di baris 2, kolom 1 */
+    #forecast-besok {
         grid-column: 1;
         grid-row: 2;
-      }
-    
-      /* Hari 3 di baris kedua, kolom kedua */
-      #forecast-day3 {
+    }
+
+    /* Hari ke-3 di baris 2, kolom 2 */
+    #forecast-lainnya-1 {
         grid-column: 2;
         grid-row: 2;
-      }
-    
-      /* Hari 4 di baris ketiga, kolom pertama */
-      #forecast-day4 {
+    }
+
+    /* Hari ke-4 di baris 3, kolom 1 */
+    #forecast-lainnya-2 {
         grid-column: 1;
         grid-row: 3;
-      }
-    
-      /* Hari 5 di baris ketiga, kolom kedua */
-      #forecast-day5 {
+    }
+
+    /* Hari ke-5 di baris 3, kolom 2 */
+    #forecast-lainnya-3 {
         grid-column: 2;
         grid-row: 3;
-      }
+    }
     }
   
     .desktop-only {
