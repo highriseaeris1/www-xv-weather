@@ -26,7 +26,7 @@ exports.handler = async function(event, context) {
   const weatherData = JSON.parse(event.body);
   const city = weatherData.name;
 
-  const prompt = `Berikut adalah data cuaca dari OpenWeatherMap API untuk kota ${city}, mohon untuk buat summary cuaca dalam bahasa Indonesia berdasarkan data yang ada, maksimal 4 kalimat dan tidak boleh terlalu panjang:
+  const prompt = `Berikut adalah data cuaca dari OpenWeatherMap API untuk kota ${city}, mohon untuk buat summary cuaca dalam bahasa Indonesia berdasarkan data yang ada, maksimal 4 kalimat dan tidak boleh terlalu panjang. Kemudian berikan juga rekomendasi kepada pengguna tentang apa yang harus dilakukan, berkaitan dengan cuaca saat ini, seperti pakaian apa yang harus dipakai, kapan harus minum, memakai tabir surya, dsb.:
   ${JSON.stringify(weatherData)}`;
 
   try {
