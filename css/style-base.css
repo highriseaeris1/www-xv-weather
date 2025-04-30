@@ -1,355 +1,405 @@
 /* style-base.css */
+/* berisi gaya dasar dan tata letak umum untuk semua tema */
 
-/* Reset & Base */
+/* ==================== */
+/*    reset & dasar     */
+/* ==================== */
 *, *::before, *::after {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
+  box-sizing: border-box; /* perhitungan ukuran elemen termasuk padding dan border */
+  margin: 0; /* hapus margin default */
+  padding: 0; /* hapus padding default */
 }
 
 html {
-  font-size: 16px;
-  scroll-behavior: smooth;
+  font-size: 16px; /* ukuran font dasar */
+  scroll-behavior: smooth; /* animasi scroll halus saat navigasi internal */
 }
 
 body {
-  font-family: 'Google Sans', sans-serif;
-  background-color: var(--bg-color);
-  color: var(--text-color);
-  transition: background-color 0.3s ease, color 0.3s ease;
-  min-height: 100vh;
+  font-family: 'Google Sans', sans-serif; /* font utama */
+  background-color: var(--bg-color); /* warna latar belakang dari variabel css */
+  color: var(--text-color); /* warna teks utama dari variabel css */
+  transition: background-color 0.3s ease, color 0.3s ease; /* transisi halus saat tema berubah */
+  min-height: 100vh; /* tinggi minimal body adalah tinggi viewport */
   display: flex;
-  flex-direction: column;
-  overflow-x: hidden;
-  overflow-y: auto;
+  flex-direction: column; /* susun elemen anak secara vertikal */
+  overflow-x: hidden; /* sembunyikan overflow horizontal */
+  overflow-y: auto; /* tampilkan scrollbar vertikal jika perlu */
 }
 
+/* class untuk mencegah scroll pada body (digunakan saat overlay aktif) */
 body.no-scroll {
   overflow-y: hidden;
 }
 
-/* Scrollbar */
+/* ==================== */
+/*      scrollbar       */
+/* ==================== */
 ::-webkit-scrollbar {
-  width: 8px;
-  height: 8px;
+  width: 8px; /* lebar scrollbar vertikal */
+  height: 8px; /* tinggi scrollbar horizontal */
 }
 ::-webkit-scrollbar-track {
-  background-color: transparent;
+  background-color: transparent; /* latar belakang track scrollbar transparan */
 }
 ::-webkit-scrollbar-thumb {
-  background-color: var(--scrollbar-thumb-color);
-  border-radius: 4px;
-  border: 2px solid transparent;
-  background-clip: padding-box;
+  background-color: var(--scrollbar-thumb-color); /* warna thumb scrollbar */
+  border-radius: 4px; /* sudut thumb membulat */
+  border: 2px solid transparent; /* border transparan agar background-clip berfungsi */
+  background-clip: padding-box; /* pastikan background tidak melewati border */
 }
 ::-webkit-scrollbar-thumb:hover {
-  background-color: var(--scrollbar-color);
+  background-color: var(--scrollbar-color); /* warna thumb saat dihover */
 }
 
-/* Typography & Links */
+/* ======================== */
+/*  tipografi & tautan    */
+/* ======================== */
 h1, h2, h3, h4, h5, h6 {
-  line-height: 1.3;
-  margin-bottom: 0.5em;
-  font-weight: 500;
+  line-height: 1.3; /* tinggi baris untuk heading */
+  margin-bottom: 0.5em; /* margin bawah untuk heading */
+  font-weight: 500; /* ketebalan font medium untuk heading */
 }
 
 h1 {
-  font-size: 2.2rem;
-  font-weight: 400;
+  font-size: 2.2rem; /* ukuran font h1 */
+  font-weight: 400; /* ketebalan font normal untuk h1 */
 }
 
 h2 {
-  font-size: 1.5rem;
+  font-size: 1.5rem; /* ukuran font h2 */
 }
 
 h3 {
-  font-size: 1.15rem;
+  font-size: 1.15rem; /* ukuran font h3 */
 }
 
 h4 {
-  font-size: 1rem;
+  font-size: 1rem; /* ukuran font h4 */
 }
 
 p {
-  line-height: 1.6;
-  margin-bottom: 1rem;
+  line-height: 1.6; /* tinggi baris untuk paragraf */
+  margin-bottom: 1rem; /* margin bawah untuk paragraf */
 }
 
 p:last-child {
-  margin-bottom: 0;
+  margin-bottom: 0; /* hapus margin bawah pada paragraf terakhir dalam sebuah kontainer */
 }
 
 a {
-  color: var(--link-color);
-  text-decoration: none;
+  color: var(--link-color); /* warna tautan dari variabel */
+  text-decoration: none; /* hapus garis bawah default */
 }
 
 a:hover {
-  text-decoration: underline;
+  text-decoration: underline; /* tambahkan garis bawah saat dihover */
 }
 
+/* gaya untuk pesan error */
 .error-message {
-  color: #d93025;
-  font-size: 0.9rem;
-  margin-top: 10px;
+  color: #d93025; /* warna merah untuk error (light mode default) */
+  font-size: 0.9rem; /* ukuran font lebih kecil */
+  margin-top: 10px; /* margin atas */
 }
 
+/* override warna error untuk dark mode (jika body punya class .dark-mode) */
 body.dark-mode .error-message {
-  color: #f28b82;
+  color: #f28b82; /* warna merah muda/oranye untuk dark mode */
 }
 
-/* Layout */
+/* ==================== */
+/*      tata letak      */
+/* ==================== */
 section {
-  width: 100%;
-  padding: 20px;
-  box-sizing: border-box;
+  width: 100%; /* lebar section penuh */
+  padding: 20px; /* padding di dalam section */
+  box-sizing: border-box; /* padding termasuk dalam ukuran */
 }
 
-/* Buttons */
+/* ==================== */
+/*       tombol         */
+/* ==================== */
 button {
-  font-family: inherit;
-  font-size: 1rem;
-  cursor: pointer;
-  border-radius: 4px;
-  transition: background-color 0.2s ease, box-shadow 0.2s ease, color 0.2s ease, opacity 0.2s ease;
-  border: none;
-  background-color: transparent;
-  padding: 8px 12px;
-  color: var(--text-color);
+  font-family: inherit; /* gunakan font dari parent */
+  font-size: 1rem; /* ukuran font tombol */
+  cursor: pointer; /* ubah kursor menjadi pointer */
+  border-radius: 4px; /* sudut membulat */
+  transition: background-color 0.2s ease, box-shadow 0.2s ease, color 0.2s ease, opacity 0.2s ease; /* transisi halus */
+  border: none; /* hapus border default */
+  background-color: transparent; /* latar belakang transparan default */
+  padding: 8px 12px; /* padding tombol */
+  color: var(--text-color); /* warna teks tombol */
 }
 
+/* gaya tombol saat dinonaktifkan */
 button:disabled {
-  opacity: 0.5;
-  cursor: not-allowed;
+  opacity: 0.5; /* kurangi opacity */
+  cursor: not-allowed; /* ubah kursor menjadi 'tidak diizinkan' */
 }
 
+/* gaya tombol ikon (bulat) */
 .icon-button {
   background: transparent;
   border: none;
-  color: var(--text-color-secondary);
-  padding: 8px;
-  border-radius: 50%;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  line-height: 1;
+  color: var(--text-color-secondary); /* warna ikon sekunder */
+  padding: 8px; /* padding sama di semua sisi */
+  border-radius: 50%; /* bentuk bulat sempurna */
+  display: inline-flex; /* agar bisa mengatur align-items dan justify-content */
+  align-items: center; /* ikon vertikal tengah */
+  justify-content: center; /* ikon horizontal tengah */
+  line-height: 1; /* pastikan ikon tidak menambah tinggi baris */
 }
 
+/* gaya hover tombol ikon (jika tidak disabled) */
 .icon-button:not(:disabled):hover {
-  background-color: var(--icon-button-hover-bg);
-  color: var(--text-color);
+  background-color: var(--icon-button-hover-bg); /* warna latar hover dari variabel */
+  color: var(--text-color); /* warna ikon jadi primer saat hover */
 }
 
+/* gaya active (saat ditekan) tombol ikon (jika tidak disabled) */
 .icon-button:not(:disabled):active {
-  background-color: var(--icon-button-active-bg);
+  background-color: var(--icon-button-active-bg); /* warna latar active dari variabel */
 }
 
+/* ukuran ikon material di dalam tombol ikon */
 .icon-button .material-icons {
   font-size: 24px;
 }
 
+/* margin untuk tombol search dan locate agar tidak terlalu rapat */
 .search-button,
 .locate-button {
   margin: 0 4px;
 }
 
-/* Navbar */
+/* ==================== */
+/*       navbar         */
+/* ==================== */
 nav {
-  height: 60px;
-  background: var(--nav-bg);
+  height: 60px; /* tinggi navbar */
+  background: var(--nav-bg); /* latar belakang navbar */
   display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 0 16px;
-  border-bottom: 1px solid var(--nav-border-color);
-  position: sticky;
-  top: 0;
-  z-index: 1000;
-  flex-shrink: 0;
+  justify-content: space-between; /* item kiri dan kanan berjauhan */
+  align-items: center; /* item vertikal tengah */
+  padding: 0 16px; /* padding horizontal navbar */
+  border-bottom: 1px solid var(--nav-border-color); /* garis bawah navbar */
+  position: sticky; /* navbar tetap di atas saat scroll */
+  top: 0; /* posisi sticky di paling atas */
+  z-index: 1000; /* pastikan navbar di atas konten lain */
+  flex-shrink: 0; /* jangan biarkan navbar menyusut */
 }
 
+/* kontainer untuk item kiri dan kanan navbar */
 #nav-left,
 #nav-right {
   display: flex;
-  align-items: center;
-  gap: 8px;
+  align-items: center; /* item vertikal tengah */
+  gap: 8px; /* jarak antar item */
 }
 
+/* judul navbar */
 #nav-title {
-  font-weight: 500;
-  font-size: 1.25rem;
-  cursor: pointer;
-  color: var(--text-color);
-  margin-left: 8px;
+  font-weight: 500; /* ketebalan medium */
+  font-size: 1.25rem; /* ukuran font judul */
+  cursor: pointer; /* kursor pointer (karena bisa diklik ke landing) */
+  color: var(--text-color); /* warna teks utama */
+  margin-left: 8px; /* jarak dari tombol menu */
 }
 
-/* Sidebar */
+/* ==================== */
+/*       sidebar        */
+/* ==================== */
 .sidebar {
-  position: fixed;
+  position: fixed; /* posisi tetap di layar */
   top: 0;
   left: 0;
   bottom: 0;
-  width: 280px;
-  max-width: 80vw;
-  background-color: var(--sidebar-bg);
-  border-right: 1px solid var(--sidebar-border-color);
-  z-index: 1100;
-  overflow-y: auto;
-  transform: translateX(-100%);
-  transition: transform 0.3s ease-in-out;
-  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
-  visibility: hidden;
+  width: 280px; /* lebar sidebar */
+  max-width: 80vw; /* lebar maksimal 80% viewport width */
+  background-color: var(--sidebar-bg); /* warna latar sidebar */
+  border-right: 1px solid var(--sidebar-border-color); /* garis batas kanan */
+  z-index: 1100; /* di atas navbar */
+  overflow-y: auto; /* scrollbar jika konten melebihi tinggi */
+  transform: translateX(-100%); /* awalnya tersembunyi di kiri */
+  transition: transform 0.3s ease-in-out; /* animasi slide */
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2); /* bayangan sidebar */
+  visibility: hidden; /* sembunyikan secara default */
 }
 
+/* gaya sidebar saat ditampilkan */
 .sidebar.show {
-  transform: translateX(0);
-  visibility: visible;
+  transform: translateX(0); /* geser ke posisi 0 (terlihat) */
+  visibility: visible; /* buat terlihat */
 }
 
+/* konten di dalam sidebar */
 #sidebar-content {
   padding: 20px;
-  padding-top: 70px;
+  padding-top: 70px; /* padding atas agar tidak tertutup navbar */
 }
 
+/* judul bagian di sidebar */
 #sidebar-content h2 {
   font-size: 1.1rem;
   font-weight: 500;
-  color: var(--text-color-secondary);
+  color: var(--text-color-secondary); /* warna teks sekunder */
   margin-bottom: 8px;
-  border-bottom: 1px solid var(--sidebar-border-color);
+  border-bottom: 1px solid var(--sidebar-border-color); /* garis bawah judul */
   padding-bottom: 8px;
 }
 
+/* instruksi di bawah judul riwayat pencarian */
 #sidebar p.search-history-instruction {
-  color: var(--text-color-subtle);
-  font-size: 0.85rem;
+  color: var(--text-color-subtle); /* warna teks halus */
+  font-size: 0.85rem; /* ukuran font lebih kecil */
   margin-bottom: 15px;
 }
 
+/* daftar riwayat pencarian */
 #search-history {
-  list-style: none;
+  list-style: none; /* hapus bullet points */
   padding: 0;
 }
 
+/* item dalam daftar riwayat */
 #search-history li {
-  padding: 12px 10px;
-  cursor: pointer;
-  border-bottom: 1px solid var(--sidebar-border-color);
-  transition: background-color 0.2s ease;
-  color: var(--text-color);
-  font-size: 0.95rem;
-  border-radius: 4px;
-  margin-bottom: 4px;
-  word-break: break-word;
+  padding: 12px 10px; /* padding item */
+  cursor: pointer; /* kursor pointer */
+  border-bottom: 1px solid var(--sidebar-border-color); /* garis pemisah antar item */
+  transition: background-color 0.2s ease; /* transisi latar belakang saat hover */
+  color: var(--text-color); /* warna teks utama */
+  font-size: 0.95rem; /* ukuran font item */
+  border-radius: 4px; /* sudut membulat */
+  margin-bottom: 4px; /* jarak antar item */
+  word-break: break-word; /* pecah kata jika terlalu panjang */
 }
 
+/* border atas untuk item pertama */
 #search-history li:first-child {
   border-top: 1px solid var(--sidebar-border-color);
 }
 
+/* gaya item saat dihover */
 #search-history li:hover {
-  background-color: var(--sidebar-item-hover-bg);
+  background-color: var(--sidebar-item-hover-bg); /* warna latar hover dari variabel */
 }
 
+/* gaya item saat long-press (untuk indikator hapus) */
 #search-history li.long-pressed {
-  background-color: rgba(255, 0, 0, 0.3);
+  background-color: rgba(255, 0, 0, 0.3); /* latar merah transparan */
 }
 
-/* Landing */
+/* ==================== */
+/*       landing        */
+/* ==================== */
 #landing {
-  flex: 1;
+  flex: 1; /* ambil sisa ruang vertikal setelah navbar */
   display: flex;
-  justify-content: center;
-  align-items: center;
-  position: relative;
+  justify-content: center; /* konten horizontal tengah */
+  align-items: center; /* konten vertikal tengah */
+  position: relative; /* untuk elemen posisi absolut di dalamnya */
   padding: 20px;
   box-sizing: border-box;
-  min-height: calc(100vh - 60px);
-  text-align: center;
+  min-height: calc(100vh - 60px); /* tinggi minimal (viewport - navbar) */
+  text-align: center; /* teks rata tengah */
 }
 
+/* gaya landing saat disembunyikan */
 #landing.hidden {
   display: none;
 }
 
+/* gaya landing saat aktif (digunakan untuk transisi) */
 #landing.active {
   display: flex;
 }
 
+/* kontainer untuk konten landing */
 #landing-container {
   display: flex;
-  flex-direction: column;
-  justify-content: space-around;
-  align-items: center;
+  flex-direction: column; /* susun item vertikal */
+  justify-content: space-around; /* beri jarak antar item (logo+konten & powered by) */
+  align-items: center; /* item horizontal tengah */
   width: 100%;
-  height: 100%;
-  max-width: 600px;
-  margin: 0 auto;
-  transition: opacity 0.3s ease-in-out;
-  padding: 20px 0;
+  height: 100%; /* isi tinggi #landing */
+  max-width: 600px; /* lebar maksimal konten */
+  margin: 0 auto; /* tengahkan kontainer */
+  transition: opacity 0.3s ease-in-out; /* transisi fade */
+  padding: 20px 0; /* padding vertikal */
 }
 
+/* kontainer spesifik untuk logo, judul, paragraf, dan search */
 #landing-content {
   width: 100%;
 }
 
+/* logo awan */
 .cloud-logo {
   width: 120px;
   height: auto;
   margin-bottom: 20px;
 }
 
+/* salam pembuka di landing */
 #landing-greeting {
   margin: 10px 0 5px;
   font-size: 2rem;
-  font-weight: 400;
+  font-weight: 400; /* ketebalan normal */
   color: var(--text-color);
 }
 
+/* paragraf di landing */
 #landing-content p {
   font-size: 1.1rem;
   color: var(--text-color-secondary);
   margin-bottom: 25px;
 }
 
+/* kontainer input pencarian */
 .search-container {
   display: flex;
-  align-items: center;
-  border-radius: 24px;
-  border: 1px solid var(--input-border-color);
-  background-color: var(--input-bg);
-  overflow: hidden;
-  transition: border-color 0.2s ease, box-shadow 0.2s ease;
-  max-width: 500px;
-  margin: 0 auto;
+  align-items: center; /* item vertikal tengah */
+  border-radius: 24px; /* sudut sangat membulat */
+  border: 1px solid var(--input-border-color); /* border input */
+  background-color: var(--input-bg); /* latar input */
+  overflow: hidden; /* pastikan tombol tidak keluar dari border radius */
+  transition: border-color 0.2s ease, box-shadow 0.2s ease; /* transisi saat fokus */
+  max-width: 500px; /* lebar maksimal */
+  margin: 0 auto; /* tengahkan */
 }
 
+/* gaya saat kontainer pencarian fokus (atau input di dalamnya fokus) */
 .search-container:focus-within {
-  border-color: var(--input-focus-border-color);
-  box-shadow: 0 0 0 1px var(--input-focus-border-color);
+  border-color: var(--input-focus-border-color); /* warna border fokus */
+  box-shadow: 0 0 0 1px var(--input-focus-border-color); /* efek glow fokus */
 }
 
+/* input teks di dalam kontainer pencarian */
 .search-container input[type="text"] {
-  flex-grow: 1;
-  padding: 12px 16px;
+  flex-grow: 1; /* ambil sisa ruang horizontal */
+  padding: 12px 16px; /* padding input */
   font-size: 1rem;
-  background: transparent;
-  border: none;
-  color: var(--text-color);
-  outline: none;
+  background: transparent; /* latar transparan */
+  border: none; /* hapus border */
+  color: var(--text-color); /* warna teks input */
+  outline: none; /* hapus outline default saat fokus */
 }
 
+/* gaya placeholder input teks */
 .search-container input[type="text"]::placeholder {
-  color: var(--placeholder-color);
+  color: var(--placeholder-color); /* warna placeholder */
 }
 
+/* margin atas spesifik untuk kontainer pencarian di landing */
 .landing-search-container {
   margin-top: 30px;
 }
 
+/* bagian 'powered by' di landing */
 #landing-powered-by {
   width: 100%;
-  margin-top: 30px;
+  margin-top: 30px; /* jarak dari konten utama */
 }
 
 .powered-by {
@@ -357,241 +407,229 @@ nav {
 }
 
 .powered-by p {
-  color: var(--text-color-subtle);
+  color: var(--text-color-subtle); /* warna teks halus */
   font-size: 0.9rem;
   margin-bottom: 10px;
 }
 
+/* kontainer logo-logo (gemini & openweathermap) */
 .logo-container {
   display: flex;
-  justify-content: center;
-  align-items: center;
-  gap: 30px;
-  flex-wrap: wrap;
+  justify-content: center; /* logo horizontal tengah */
+  align-items: center; /* logo vertikal tengah */
+  gap: 30px; /* jarak antar logo */
+  flex-wrap: wrap; /* bungkus jika tidak muat */
 }
 
 .logo-container img {
-  height: 35px;
-  width: auto;
-  object-fit: contain;
+  height: 35px; /* tinggi logo */
+  width: auto; /* lebar otomatis sesuai rasio */
+  object-fit: contain; /* pastikan logo tidak terdistorsi */
+  filter: var(--logo-filter); /* filter logo (berbeda di light/dark) */
 }
 
+/* penyesuaian ukuran logo di layar kecil */
 @media (max-width: 480px) {
   .logo-container {
-    gap: 20px;
+    gap: 20px; /* kurangi jarak antar logo */
   }
   .logo-container img {
-    height: 30px;
+    height: 30px; /* perkecil logo */
   }
 }
 
-/* Dashboard */
+/* ==================== */
+/*      dashboard       */
+/* ==================== */
 #dashboard {
   padding: 15px;
   box-sizing: border-box;
-  flex: 1;
-  opacity: 1;
+  flex: 1; /* ambil sisa ruang vertikal */
+  opacity: 1; /* awalnya terlihat (jika tidak hidden) */
 }
 
+/* gaya dashboard saat disembunyikan */
 #dashboard.hidden {
   display: none;
   opacity: 0;
-  pointer-events: none;
+  pointer-events: none; /* tidak bisa diinteraksi saat tersembunyi */
 }
 
+/* gaya dashboard saat aktif */
 #dashboard.active {
   display: block;
 }
 
+/* kontainer grid untuk layout dashboard di desktop */
 #dashboard-content {
   width: 100%;
-  max-width: 1200px;
-  margin: 0 auto;
+  max-width: 1200px; /* lebar maksimal konten dashboard */
+  margin: 0 auto; /* tengahkan konten */
   display: grid;
-  gap: 15px;
-  grid-template-columns: repeat(12, 1fr);
-  grid-template-rows: auto auto auto auto;
+  gap: 15px; /* jarak antar item grid */
+  grid-template-columns: repeat(12, 1fr); /* 12 kolom fleksibel */
+  grid-template-rows: auto auto auto auto; /* tinggi baris otomatis */
+  /* definisi area grid untuk penempatan item */
   grid-template-areas:
-    "main main main main main main main forecast forecast forecast forecast forecast"
-    "main main main main main main main ai       ai       ai       ai       ai"
-    "five five five five five five five five five five five five"
-    "search search search search search search search search search search search search"
-    "facts facts facts facts facts facts facts facts facts facts facts facts";
+    "main main main main main main main forecast forecast forecast forecast forecast" /* baris 1 */
+    "main main main main main main main ai       ai       ai       ai       ai"       /* baris 2 */
+    "five five five five five five five five five five five five" /* baris 3 (5-day forecast row) */
+    "search search search search search search search search search search search search" /* baris 4 (search bar bawah desktop) */
+    "facts facts facts facts facts facts facts facts facts facts facts facts"; /* baris 5 (weather facts) */
 }
 
-#main-weather-card {
-  grid-area: main;
-}
+/* penempatan item grid berdasarkan nama area */
+#main-weather-card { grid-area: main; }
+#forecast-3jam { grid-area: forecast; }
+#ai-summary { grid-area: ai; }
+#forecast-row { grid-area: five; }
+#dash-search-bar-bottom { grid-area: search; } /* search bar bawah (desktop) */
+#weather-facts { grid-area: facts; }
 
-#forecast-3jam {
-  grid-area: forecast;
-}
-
-#ai-summary {
-  grid-area: ai;
-}
-
-#forecast-row {
-  grid-area: five;
-}
-
-#dash-search-bar-bottom {
-  grid-area: search;
-}
-
-#weather-facts {
-  grid-area: facts;
-}
-
+/* elemen yang hanya muncul di mobile (default disembunyikan) */
 .mobile-only {
-  display: none !important;
+  display: none !important; /* !important untuk override */
 }
 
+/* elemen yang hanya muncul di desktop (default ditampilkan flex) */
 .desktop-only {
-  display: flex !important;
+  display: flex !important; /* !important untuk override */
 }
 
-/* Mobile override */
+/* =============================== */
+/*   override tata letak mobile   */
+/* =============================== */
 @media (max-width: 768px) {
+    /* kontainer grid di mobile */
     #dashboard-content {
-      /* Override agar card melebar penuh */
-      max-width: 100% !important;
-      margin: 0 !important;
-      padding: 0 10px;
-      gap: 12px;
-  
-      /* Urutan grid-area di mobile */
+      max-width: 100% !important; /* lebar penuh */
+      margin: 0 !important; /* hapus margin */
+      padding: 0 10px; /* padding horizontal kecil */
+      gap: 12px; /* jarak antar item lebih kecil */
+
+      /* layout 1 kolom, urutan area dari atas ke bawah */
       grid-template-columns: 1fr;
-      grid-template-rows: auto;
+      grid-template-rows: auto; /* tinggi baris otomatis */
       grid-template-areas:
-        "search-top"
+        "search-top"    /* search bar atas (mobile) */
         "main"
         "ai"
         "forecast-3jam"
-        "five"
+        "five"          /* 5-day forecast row */
         "facts";
     }
-  
-    /* Assign area sesuai ID HTML */
+
+    /* penempatan item grid di mobile */
     #dash-search-bar-top { grid-area: search-top; }
     #main-weather-card    { grid-area: main; }
     #ai-summary           { grid-area: ai; }
     #forecast-3jam        { grid-area: forecast-3jam; }
     #forecast-row         { grid-area: five; }
     #weather-facts        { grid-area: facts; }
-  
-    /* Pastikan container #forecast-row adalah grid */
+
+    /* pastikan #forecast-row (baris 5-day forecast) menjadi grid 2 kolom di mobile */
     #forecast-row {
         display: grid !important;
-        grid-template-columns: 1fr 1fr !important;     /* 2 kolom */
-        grid-template-rows: auto auto auto !important; /* 3 baris */
-        gap: 10px;
-        /* Jika sebelumnya #forecast-row punya display:flex, 
-        ini akan menimpanya */
+        grid-template-columns: 1fr 1fr !important;     /* 2 kolom sama lebar */
+        grid-template-rows: auto auto auto !important; /* 3 baris otomatis */
+        gap: 10px; /* jarak antar kartu forecast kecil */
     }
 
-    /* Override .small-forecast atau .weather-card 
-        yang mungkin pakai flex/inline-block */
+    /* pastikan kartu forecast kecil mengisi area gridnya */
     .small-forecast, .weather-card {
         box-sizing: border-box !important;
-        display: block !important; 
-        width: auto !important;
+        display: block !important; /* pastikan display block */
+        width: auto !important; /* lebar otomatis sesuai kolom grid */
     }
 
-    /* Hari Ini di baris 1, melebar 2 kolom */
-    #forecast-hari-ini {
-        grid-column: 1 / span 2;
-        grid-row: 1;
-    }
+    /* penempatan spesifik kartu 5-day forecast di mobile */
+    #forecast-hari-ini { grid-column: 1 / span 2; grid-row: 1; } /* hari ini: baris 1, lebar 2 kolom */
+    #forecast-besok { grid-column: 1; grid-row: 2; }             /* besok: baris 2, kolom 1 */
+    #forecast-lainnya-1 { grid-column: 2; grid-row: 2; }         /* hari ke-3: baris 2, kolom 2 */
+    #forecast-lainnya-2 { grid-column: 1; grid-row: 3; }         /* hari ke-4: baris 3, kolom 1 */
+    #forecast-lainnya-3 { grid-column: 2; grid-row: 3; }         /* hari ke-5: baris 3, kolom 2 */
 
-    /* Besok di baris 2, kolom 1 */
-    #forecast-besok {
-        grid-column: 1;
-        grid-row: 2;
-    }
-
-    /* Hari ke-3 di baris 2, kolom 2 */
-    #forecast-lainnya-1 {
-        grid-column: 2;
-        grid-row: 2;
-    }
-
-    /* Hari ke-4 di baris 3, kolom 1 */
-    #forecast-lainnya-2 {
-        grid-column: 1;
-        grid-row: 3;
-    }
-
-    /* Hari ke-5 di baris 3, kolom 2 */
-    #forecast-lainnya-3 {
-        grid-column: 2;
-        grid-row: 3;
-    }
-    
-    }
-  
+    /* sembunyikan elemen desktop di mobile */
     .desktop-only {
       display: none !important;
     }
+    /* tampilkan elemen mobile */
     .mobile-only {
-      display: flex !important;
+      display: flex !important; /* tampilkan search bar atas mobile */
     }
+} /* akhir media query mobile */
 
-/* Pastikan desktop menampilkan kartu fakta secara horizontal */
+
+/* ================================= */
+/* gaya kartu fakta cuaca di desktop */
+/* ================================= */
 @media (min-width: 769px) {
+    /* kontainer kartu fakta */
     #fact-container {
       display: flex;
-      flex-direction: row;
-      flex-wrap: nowrap; /* agar tidak terbungkus ke baris berikutnya */
-      justify-content: center;
-      gap: 15px;
+      flex-direction: row; /* susun kartu horizontal */
+      flex-wrap: nowrap; /* jangan bungkus ke baris baru */
+      justify-content: center; /* tengahkan kartu */
+      gap: 15px; /* jarak antar kartu */
     }
-    
-    /* Boleh atur ulang fact-card agar lebar tidak terlalu besar */
-    .fact-card {
-      flex: 0 0 auto;      /* Supaya tidak melebar penuh */
-      max-width: 250px;    /* Sesuaikan agar 3 kartu muat dalam satu baris */
-      min-width: 200px;
-    }
-  }
-  
 
-/* Weather Cards */
+    /* gaya kartu fakta individu */
+    .fact-card {
+      flex: 0 0 auto;      /* jangan melar, jangan menyusut, lebar auto */
+      max-width: 250px;    /* lebar maksimal kartu */
+      min-width: 200px;    /* lebar minimal kartu */
+      /* override gaya mobile jika ada */
+      flex-direction: column; /* pastikan konten di dalam kartu tetap vertikal */
+      align-items: stretch; /* kembalikan align default jika perlu */
+    }
+} /* akhir media query desktop */
+
+
+/* ==================== */
+/*    kartu cuaca       */
+/* ==================== */
 .weather-card {
-  border: 1px solid var(--card-border-color);
-  border-radius: 12px;
-  padding: 16px;
-  background-color: var(--card-bg);
-  box-shadow: none;
-  transition: transform 0.2s ease-out, background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+  border: 1px solid var(--card-border-color); /* border kartu */
+  border-radius: 12px; /* sudut membulat */
+  padding: 16px; /* padding dalam kartu */
+  background-color: var(--card-bg); /* latar belakang kartu */
+  box-shadow: none; /* default tanpa bayangan */
+  transition: transform 0.2s ease-out, background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease; /* transisi halus */
   display: flex;
-  flex-direction: column;
-  overflow: hidden;
-  width: 100%;
+  flex-direction: column; /* susun konten kartu vertikal */
+  overflow: hidden; /* sembunyikan konten yang meluber */
+  width: 100%; /* lebar penuh sesuai area grid */
   box-sizing: border-box;
 }
 
+/* gaya tambahan jika kartu bisa diklik */
 .weather-card.clickable {
   cursor: pointer;
 }
 
+/* gaya hover kartu yang bisa diklik */
 .weather-card.clickable:hover {
-  transform: translateY(-2px);
-  box-shadow: var(--card-shadow);
-  background-color: var(--card-hover-bg);
+  transform: translateY(-2px); /* angkat sedikit */
+  box-shadow: var(--card-shadow); /* tambahkan bayangan */
+  background-color: var(--card-hover-bg); /* ubah latar */
 }
 
+/* gaya kartu yang terpilih (misal: hari forecast yang dipilih) */
 .weather-card.selected {
-  background: var(--card-selected-bg);
-  border-color: var(--card-selected-border-color);
-  transform: translateY(0);
+  background: var(--card-selected-bg); /* latar terpilih */
+  border-color: var(--card-selected-border-color); /* border terpilih */
+  transform: translateY(0); /* kembalikan posisi y */
+  /* box-shadow sudah diatur spesifik di file tema (light/dark) */
 }
 
-/* Main Card */
+/* ==================== */
+/*   kartu cuaca utama  */
+/* ==================== */
 .big-card {
-  justify-content: center;
+  justify-content: center; /* tengahkan konten secara vertikal (karena flex-column) */
 }
 
+/* salam di kartu utama */
 .main-greeting {
   font-size: 1.1rem;
   font-weight: 400;
@@ -599,102 +637,120 @@ nav {
   margin-bottom: 2px;
 }
 
+/* lokasi di kartu utama */
 .main-location {
   font-size: 1.5rem;
   font-weight: 500;
   margin-bottom: 10px;
-  word-break: break-word;
+  word-break: break-word; /* pecah kata jika nama lokasi panjang */
 }
 
+/* baris ikon dan suhu utama */
 .main-temp-row {
   display: flex;
-  align-items: center;
-  gap: 12px;
-  margin: 10px 0;
+  align-items: center; /* ikon dan suhu vertikal tengah */
+  gap: 12px; /* jarak antara ikon dan suhu */
+  margin: 10px 0; /* margin vertikal */
 }
 
+/* ikon cuaca utama */
 .main-temp-icon img.weather-icon-main {
   width: 60px;
   height: 60px;
 }
 
+/* suhu utama */
 .main-temp {
-  font-size: 3.8rem;
+  font-size: 3.8rem; /* ukuran font sangat besar */
   font-weight: 500;
-  line-height: 1;
+  line-height: 1; /* rapatkan tinggi baris */
 }
 
+/* teks 'terasa seperti' dan 'min/max' */
 .feels-minmax {
   font-size: 0.95rem;
   color: var(--text-color-secondary);
-  margin: 2px 0;
+  margin: 2px 0; /* margin vertikal kecil */
   line-height: 1.4;
 }
 
-/* 3-Hour Forecast */
+/* =========================== */
+/*   prakiraan 3 jam & detail  */
+/* =========================== */
+/* header di dalam kartu 3 jam */
 .forecast-data-header {
   display: flex;
-  justify-content: space-between;
+  justify-content: space-between; /* judul kiri dan kanan berjauhan */
   margin-bottom: 10px;
-  border-bottom: 1px solid var(--card-border-color);
+  border-bottom: 1px solid var(--card-border-color); /* garis bawah header */
   padding-bottom: 8px;
 }
 
 .forecast-data-header h4 {
-  margin: 0;
+  margin: 0; /* hapus margin default h4 */
   font-size: 1rem;
   font-weight: 500;
   color: var(--text-color-secondary);
 }
 
+/* kontainer konten di bawah header (blok kiri dan kanan) */
 .forecast-data-content {
   display: flex;
-  justify-content: space-between;
-  gap: 15px;
-  flex-grow: 1;
+  justify-content: space-between; /* beri jarak antar blok */
+  gap: 15px; /* jarak spesifik */
+  flex-grow: 1; /* ambil sisa ruang vertikal kartu */
 }
 
+/* blok kiri (forecast per jam) dan blok kanan (detail) */
 .forecast-block,
 .data-block {
-  width: 50%;
-  font-size: 0.9rem;
+  width: 50%; /* masing-masing ambil setengah lebar */
+  font-size: 0.9rem; /* ukuran font konten */
 }
 
+/* blok kiri: susun item forecast vertikal */
 .forecast-block {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 8px; /* jarak antar item forecast */
 }
 
+/* blok kanan: teks rata kanan, warna sekunder */
 .data-block {
   text-align: right;
   line-height: 1.6;
   color: var(--text-color-secondary);
 }
 
+/* paragraf di blok kanan */
 .data-block p {
-  margin-bottom: 0;
+  margin-bottom: 0; /* hapus margin bawah */
   font-size: 0.9rem;
 }
 
+/* item forecast individual (ikon + teks) */
 .forecast-item {
   display: flex;
-  align-items: center;
-  gap: 8px;
+  align-items: center; /* ikon dan teks vertikal tengah */
+  gap: 8px; /* jarak ikon dan teks */
 }
 
+/* ikon cuaca kecil di item forecast */
 img.forecast-icon-small {
   width: 24px;
   height: 24px;
 }
 
+/* teks di item forecast */
 .forecast-item span {
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  white-space: nowrap; /* jangan bungkus teks */
+  overflow: hidden; /* sembunyikan teks yang meluber */
+  text-overflow: ellipsis; /* tampilkan elipsis (...) jika teks terpotong */
 }
 
-/* AI Summary */
+/* ==================== */
+/*     ai summary       */
+/* ==================== */
 #ai-summary h3 {
   font-size: 1rem;
   font-weight: 500;
@@ -707,22 +763,28 @@ img.forecast-icon-small {
   line-height: 1.5;
   color: var(--text-color-secondary);
   margin-bottom: 0;
-  overflow-y: auto;
-  max-height: 150px;
+  overflow-y: auto; /* scroll jika teks terlalu panjang */
+  max-height: 150px; /* tinggi maksimal sebelum scroll muncul */
 }
 
-/* 5-Day Forecast */
+/* ==================== */
+/*   prakiraan 5 hari   */
+/* ==================== */
+/* kontainer baris untuk kartu 5 hari */
 #forecast-row {
-  display: grid;
+  display: grid; /* gunakan grid */
+  /* di desktop: 5 kolom sama lebar (lihat override mobile untuk 2 kolom) */
   grid-template-columns: repeat(5, 1fr);
-  gap: 15px;
+  gap: 15px; /* jarak antar kartu */
 }
 
+/* gaya kartu forecast kecil */
 .small-forecast {
-  padding: 12px;
-  text-align: center;
+  padding: 12px; /* padding lebih kecil */
+  text-align: center; /* konten rata tengah */
 }
 
+/* judul hari di kartu kecil (Hari Ini, Besok, Rab, dst.) */
 .small-forecast h3 {
   font-size: 0.95rem;
   font-weight: 500;
@@ -730,52 +792,64 @@ img.forecast-icon-small {
   color: var(--text-color-secondary);
 }
 
+/* konten di dalam kartu forecast kecil (ikon + suhu) */
 .forecast-card-content {
   display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 5px;
-  font-size: 0.95rem;
+  flex-direction: column; /* susun ikon di atas suhu */
+  align-items: center; /* tengahkan horizontal */
+  gap: 5px; /* jarak antara ikon dan suhu */
+  font-size: 0.95rem; /* ukuran font suhu */
 }
 
+/* ikon di kartu forecast kecil */
 .forecast-card-content img.forecast-icon-small {
-  width: 32px;
+  width: 32px; /* ukuran ikon lebih besar dari 3-jam */
   height: 32px;
   margin-bottom: 4px;
 }
 
+/* teks suhu di kartu forecast kecil */
 .forecast-card-content span {
-  line-height: 1.2;
+  line-height: 1.2; /* rapatkan sedikit */
 }
 
-/* Dashboard Search */
+/* ======================= */
+/*   pencarian dashboard   */
+/* ======================= */
+/* kontainer search bar atas (mobile) dan bawah (desktop) */
 #dash-search-bar-top,
 #dash-search-bar-bottom {
-  padding: 10px 0;
-  width: 100%;
+  padding: 10px 0; /* padding vertikal */
+  width: 100%; /* lebar penuh */
   display: flex;
-  justify-content: center;
+  justify-content: center; /* tengahkan search container */
 }
 
+/* kontainer spesifik untuk search bar (mengatur max-width) */
 .dash-search-top-container,
 .dash-search-bottom-container {
   width: 100%;
-  max-width: 700px;
+  max-width: 700px; /* lebar maksimal search bar dashboard */
 }
 
+/* beri border radius lebih besar untuk search bar bawah desktop */
 .extended-search-container {
   border-radius: 28px;
 }
 
-/* Weather Facts */
+/* ==================== */
+/*     fakta cuaca      */
+/* ==================== */
+/* kartu pembungkus bagian fakta cuaca */
 #weather-facts {
   border: 1px solid var(--card-border-color);
   border-radius: 12px;
   padding: 16px;
   background-color: var(--card-bg);
-  text-align: center;
+  text-align: center; /* konten rata tengah */
 }
 
+/* judul 'Fakta Cuaca' */
 #weather-facts h3 {
   font-size: 1.1rem;
   font-weight: 500;
@@ -783,126 +857,146 @@ img.forecast-icon-small {
   margin-bottom: 4px;
 }
 
+/* tampilan koordinat */
 #coordinates-display {
   font-size: 0.85rem;
   color: var(--text-color-subtle);
   margin-bottom: 12px;
 }
 
+/* kontrol navigasi fakta (tombol prev/next) */
 #fact-controls {
   display: flex;
-  justify-content: center;
+  justify-content: center; /* tengahkan tombol */
   align-items: center;
-  gap: 15px;
+  gap: 15px; /* jarak antar tombol */
   margin-bottom: 15px;
 }
 
+/* gaya tombol fakta saat disabled */
 .fact-button:disabled {
   opacity: 0.4;
   cursor: not-allowed;
-  background-color: transparent;
+  background-color: transparent; /* pastikan tidak ada sisa background dari state lain */
 }
 
+/* kontainer untuk kartu-kartu fakta */
 #fact-container {
-  display: flex;
+  display: flex; /* default flex (akan diubah di media query desktop/mobile) */
   justify-content: center;
   gap: 15px;
-  flex-wrap: wrap;
-  min-height: 60px;
+  flex-wrap: wrap; /* bungkus jika perlu (terutama di mobile) */
+  min-height: 60px; /* tinggi minimal agar tidak collapse saat loading */
 }
 
+/* gaya kartu fakta individual */
 .fact-card {
-  flex: 1;
-  min-width: 200px;
-  max-width: 300px;
+  flex: 1; /* coba ambil ruang sama rata (berguna di mobile) */
+  min-width: 200px; /* lebar minimal */
+  max-width: 300px; /* lebar maksimal */
   padding: 12px;
-  border: 1px solid var(--fact-card-border-color);
+  border: 1px solid var(--fact-card-border-color); /* border kartu fakta */
   border-radius: 8px;
-  background-color: var(--fact-card-bg);
+  background-color: var(--fact-card-bg); /* latar kartu fakta */
   color: var(--text-color-secondary);
   font-size: 0.9rem;
   line-height: 1.5;
-  box-shadow: none;
-  transition: transform 0.2s ease-out, box-shadow 0.2s ease-out, opacity 0.3s ease-out;
-  opacity: 0;
+  box-shadow: none; /* default tanpa bayangan */
+  transition: transform 0.2s ease-out, box-shadow 0.2s ease-out, opacity 0.3s ease-out; /* transisi */
+  opacity: 0; /* awalnya transparan (muncul dengan animasi js) */
+  /* lebar/susunan diatur lebih spesifik oleh media query desktop/mobile */
 }
 
+/* gaya hover kartu fakta */
 .fact-card:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  transform: translateY(-2px); /* angkat sedikit */
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1); /* bayangan lembut */
 }
 
+/* override mobile untuk fakta (sudah ada di bagian override tata letak mobile, tapi diduplikasi di sini untuk kejelasan) */
 @media (max-width: 768px) {
   #fact-container {
-    flex-direction: column;
-    align-items: stretch;
+    flex-direction: column; /* susun vertikal */
+    align-items: stretch; /* kartu meregang penuh lebar */
   }
   .fact-card {
-    min-width: auto;
-    max-width: 100%;
+    min-width: auto; /* hapus lebar minimal */
+    max-width: 100%; /* lebar maksimal penuh */
   }
 }
 
-/* Overlays */
+/* ==================== */
+/*       overlay        */
+/* ==================== */
+/* kontainer utama overlay (menutupi seluruh layar) */
 .overlay-container {
-  position: fixed;
-  inset: 0;
-  z-index: 2000;
+  position: fixed; /* posisi tetap */
+  inset: 0; /* penuhi seluruh layar (top: 0, right: 0, bottom: 0, left: 0) */
+  z-index: 2000; /* di atas segalanya kecuali mungkin elemen z-index sangat tinggi lainnya */
   display: flex;
-  justify-content: center;
-  align-items: center;
-  padding: 20px;
+  justify-content: center; /* tengahkan jendela overlay horizontal */
+  align-items: center; /* tengahkan jendela overlay vertikal */
+  padding: 20px; /* beri padding agar jendela tidak menempel tepi layar */
+  /* transisi visibility ditunda agar tidak terlihat selama animasi fade out backdrop/window */
   transition: visibility 0s linear 0.3s;
 }
 
+/* gaya saat overlay disembunyikan */
 .overlay-container.hidden {
   visibility: hidden;
+  /* transisi visibility instan saat menyembunyikan */
   transition: visibility 0s linear 0s;
 }
 
+/* latar belakang overlay (blur) */
 .overlay-backdrop {
-  position: absolute;
-  inset: 0;
-  background-color: var(--overlay-backdrop-bg);
-  backdrop-filter: blur(4px);
-  transition: opacity 0.3s ease-in-out;
-  opacity: 0;
+  position: absolute; /* posisi absolut relatif terhadap overlay-container */
+  inset: 0; /* penuhi overlay-container */
+  background-color: var(--overlay-backdrop-bg); /* warna latar backdrop (dengan alpha) */
+  backdrop-filter: blur(4px); /* efek blur */
+  transition: opacity 0.3s ease-in-out; /* transisi fade */
+  opacity: 0; /* awalnya transparan */
 }
 
+/* backdrop terlihat saat overlay aktif */
 .overlay-container:not(.hidden) .overlay-backdrop {
   opacity: 1;
 }
 
+/* jendela overlay (notifikasi, loading, about) */
 .overlay-window {
-  background-color: var(--overlay-window-bg);
-  color: var(--text-color);
-  padding: 25px 30px;
-  border-radius: 12px;
-  box-shadow: var(--overlay-window-shadow);
-  border: 1px solid var(--overlay-border-color);
-  width: 100%;
-  max-width: 450px;
-  z-index: 2001;
-  text-align: center;
-  transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.3s ease;
-  transform: scale(0.95);
-  opacity: 0;
-  visibility: hidden;
+  background-color: var(--overlay-window-bg); /* latar jendela */
+  color: var(--text-color); /* warna teks jendela */
+  padding: 25px 30px; /* padding dalam jendela */
+  border-radius: 12px; /* sudut membulat */
+  box-shadow: var(--overlay-window-shadow); /* bayangan jendela */
+  border: 1px solid var(--overlay-border-color); /* border jendela */
+  width: 100%; /* lebar penuh (dibatasi max-width) */
+  max-width: 450px; /* lebar maksimal jendela notifikasi/loading default */
+  z-index: 2001; /* di atas backdrop */
+  text-align: center; /* teks rata tengah (untuk notif/loading) */
+  transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.3s ease; /* animasi pop */
+  transform: scale(0.95); /* awalnya sedikit kecil */
+  opacity: 0; /* awalnya transparan */
+  visibility: hidden; /* awalnya tersembunyi */
 }
 
+/* jendela terlihat saat overlay aktif dan jendela itu sendiri tidak hidden */
 .overlay-container:not(.hidden) .overlay-window:not(.hidden) {
-  transform: scale(1);
-  opacity: 1;
-  visibility: visible;
+  transform: scale(1); /* kembali ke ukuran normal */
+  opacity: 1; /* terlihat penuh */
+  visibility: visible; /* terlihat */
 }
 
+/* ikon di jendela overlay (notifikasi) */
 .overlay-icon,
 .notification-icon {
-  font-size: 2.5rem;
+  font-size: 2.5rem; /* ukuran ikon besar */
   margin-bottom: 15px;
   color: var(--text-color-secondary);
 }
 
+/* pesan di jendela overlay */
 .overlay-message {
   font-size: 1rem;
   margin-bottom: 20px;
@@ -910,70 +1004,79 @@ img.forecast-icon-small {
   color: var(--text-color-secondary);
 }
 
+/* tombol di jendela overlay (tombol 'ok' notifikasi) */
 .overlay-button {
-  background-color: var(--overlay-button-bg);
-  color: var(--link-color);
+  background-color: var(--overlay-button-bg); /* latar tombol */
+  color: var(--link-color); /* warna teks tombol (biasanya warna link agar kontras) */
   border: none;
-  padding: 10px 24px;
+  padding: 10px 24px; /* padding tombol */
   border-radius: 8px;
   cursor: pointer;
   transition: background-color 0.2s ease;
-  font-weight: 500;
+  font-weight: 500; /* ketebalan medium */
 }
 
 .overlay-button:hover {
-  background-color: var(--overlay-button-hover-bg);
+  background-color: var(--overlay-button-hover-bg); /* latar hover tombol */
 }
 
+/* spinner loading besar */
 .loading-spinner {
-  border: 4px solid rgba(128, 128, 128, 0.3);
-  border-radius: 50%;
-  border-top-color: var(--link-color);
+  border: 4px solid rgba(128, 128, 128, 0.3); /* border abu-abu transparan */
+  border-radius: 50%; /* bulat */
+  border-top-color: var(--link-color); /* warna atas berbeda (untuk efek berputar) */
   width: 40px;
   height: 40px;
-  animation: spin 1s linear infinite;
-  margin: 0 auto 20px;
+  animation: spin 1s linear infinite; /* animasi putar */
+  margin: 0 auto 20px; /* tengahkan horizontal, margin bawah */
 }
 
+/* spinner loading kecil (misal: di dalam tombol atau konten) */
 .loading-spinner-small {
-  display: inline-block;
-  vertical-align: middle;
+  display: inline-block; /* agar bisa sejajar dengan teks */
+  vertical-align: middle; /* ratakan vertikal dengan teks */
   border: 2px solid rgba(128, 128, 128, 0.3);
   border-radius: 50%;
   border-top-color: var(--link-color);
   width: 16px;
   height: 16px;
-  animation: spin 0.8s linear infinite;
-  margin-right: 8px;
+  animation: spin 0.8s linear infinite; /* putaran lebih cepat */
+  margin-right: 8px; /* jarak kanan dari teks */
 }
 
+/* animasi putar untuk spinner */
 @keyframes spin {
   to {
     transform: rotate(360deg);
   }
 }
 
-/* About Window */
+/* ==================== */
+/*    jendela 'tentang' */
+/* ==================== */
+/* override gaya .overlay-window khusus untuk 'tentang' */
 .about-window {
-  max-width: 800px;
-  max-height: 85vh;
+  max-width: 800px; /* lebar maksimal lebih besar */
+  max-height: 85vh; /* tinggi maksimal agar tidak terlalu panjang di layar kecil */
   display: flex;
-  flex-direction: column;
-  text-align: left;
-  padding: 0;
+  flex-direction: column; /* susun header, tabs, content vertikal */
+  text-align: left; /* teks rata kiri */
+  padding: 0; /* hapus padding default overlay-window, atur di child */
 }
 
+/* tombol close 'tentang' */
 .about-close {
-  position: absolute;
+  position: absolute; /* posisi absolut relatif thd about-window */
   top: 10px;
   right: 10px;
-  z-index: 10;
+  z-index: 10; /* di atas konten lain di dalam 'tentang' */
 }
 
+/* header jendela 'tentang' (area judul dan tabs) */
 #about-header {
-  padding: 15px 20px;
-  border-bottom: 1px solid var(--overlay-border-color);
-  flex-shrink: 0;
+  padding: 15px 20px; /* padding header */
+  border-bottom: 1px solid var(--overlay-border-color); /* garis bawah header */
+  flex-shrink: 0; /* jangan biarkan header menyusut */
 }
 
 #about-header h2 {
@@ -981,40 +1084,47 @@ img.forecast-icon-small {
   margin-bottom: 15px;
 }
 
+/* kontainer tabs */
 #about-tabs {
   display: flex;
-  gap: 5px;
-  flex-wrap: wrap;
-  margin-bottom: -2px;
+  gap: 5px; /* jarak antar tab */
+  flex-wrap: wrap; /* bungkus tab jika tidak muat */
+  margin-bottom: -2px; /* tarik sedikit ke atas agar border bawah tab aktif menyatu */
 }
 
+/* tombol tab individual */
 .about-tab-button {
   padding: 8px 16px;
   border: none;
-  background: none;
-  color: var(--text-color-secondary);
-  border-bottom: 2px solid transparent;
-  border-radius: 4px 4px 0 0;
-  transition: color 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
-  font-weight: 500;
+  background: none; /* tanpa background default */
+  color: var(--text-color-secondary); /* warna teks tab non-aktif */
+  border-bottom: 2px solid transparent; /* border bawah transparan (akan diwarnai saat aktif) */
+  border-radius: 4px 4px 0 0; /* sudut atas membulat */
+  transition: color 0.2s ease, background-color 0.2s ease, border-color 0.2s ease; /* transisi */
+  font-weight: 500; /* ketebalan medium */
 }
 
+/* gaya hover tombol tab */
 .about-tab-button:hover {
-  background-color: var(--about-tab-hover-bg);
-  color: var(--text-color);
+  background-color: var(--about-tab-hover-bg); /* latar hover tab */
+  color: var(--text-color); /* warna teks primer */
 }
 
+/* gaya tombol tab aktif */
 .about-tab-button.active {
-  color: var(--link-color);
+  color: var(--link-color); /* warna teks aktif (warna link) */
+  /* border bawah diatur spesifik di file tema (light/dark) */
   border-bottom-color: var(--about-tab-active-border);
 }
 
+/* area konten tab */
 #about-content-area {
-  padding: 20px;
-  overflow-y: auto;
-  flex-grow: 1;
+  padding: 20px; /* padding konten */
+  overflow-y: auto; /* scroll jika konten panjang */
+  flex-grow: 1; /* ambil sisa ruang vertikal */
 }
 
+/* section di dalam konten tab */
 .about-section {
   margin-bottom: 20px;
 }
@@ -1022,7 +1132,7 @@ img.forecast-icon-small {
 .about-section h2 {
   font-size: 1.2rem;
   margin-bottom: 10px;
-  color: var(--text-color);
+  color: var(--text-color); /* warna judul section */
 }
 
 .about-section p {
@@ -1031,32 +1141,46 @@ img.forecast-icon-small {
   margin-bottom: 0.8em;
 }
 
+/* gaya blok kode (untuk readme) */
 .about-section pre {
   padding: 15px;
-  overflow-x: auto;
-  white-space: pre-wrap;
-  word-wrap: break-word;
+  overflow-x: auto; /* scroll horizontal jika perlu */
+  white-space: pre-wrap; /* pertahankan spasi dan bungkus baris */
+  word-wrap: break-word; /* pecah kata jika perlu */
   border-radius: 8px;
-  font-size: 0.85rem;
+  font-size: 0.85rem; /* font lebih kecil */
+  /* warna latar, teks, border diatur di file tema */
 }
 
+/* bagian pembuat (spesifik) */
 .pembuat-section {
   display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 20px;
+  flex-direction: column; /* Susun elemen utama secara vertikal */
+  align-items: center; /* Tengahkan semua elemen utama */
+  gap: 25px; /* Jarak antar elemen utama (main-maker, makers-row, h3, dll.) */
 }
 
+/* kontainer untuk setiap pembuat */
 .maker {
-  text-align: center;
-  width: 100%;
-  max-width: 200px;
+  display: flex; /* Gunakan flex untuk menata internal (gambar, teks) */
+  flex-direction: column; /* Susun internal secara vertikal */
+  align-items: center; /* Tengahkan konten internal */
+  text-align: center; /* Pastikan teks di dalamnya rata tengah */
+  max-width: 200px; /* Lebar maksimal setiap profil */
+  width: auto; /* Lebar menyesuaikan konten hingga max-width */
 }
 
-.main-maker {
-  margin-bottom: 10px;
+/* Baris untuk dua pembuat (Red & Noot) */
+.makers-row {
+    display: flex; /* Buat jadi baris flex */
+    justify-content: center; /* Tengahkan item (dua maker) di dalam baris */
+    align-items: flex-start; /* Ratakan bagian atas profil jika tingginya beda */
+    flex-wrap: wrap; /* Izinkan wrap jika layar terlalu kecil */
+    gap: 30px; /* Jarak antar maker di dalam baris */
+    width: 100%; /* Ambil lebar penuh agar bisa centering */
 }
 
+/* grid untuk kontributor/inspirasi */
 .maker-grid {
   display: flex;
   justify-content: center;
@@ -1065,31 +1189,58 @@ img.forecast-icon-small {
   width: 100%;
 }
 
+/* Penyesuaian untuk teks kontributor jika perlu */
+.maker.contributor-text {
+    max-width: 400px; /* Beri ruang lebih lebar untuk teks */
+    text-align: center;
+}
+.maker.contributor-text p {
+    font-size: 0.9rem;
+    color: var(--text-color-secondary);
+}
+
+/* foto profil */
 .profile-pic {
   width: 80px;
   height: 80px;
-  border-radius: 50%;
-  object-fit: cover;
+  border-radius: 50%; /* bulat */
+  object-fit: cover; /* pastikan gambar menutupi area tanpa distorsi */
   margin-bottom: 10px;
-  border: 2px solid var(--card-border-color);
+  border: 2px solid var(--card-border-color); /* border foto */
 }
 
+/* nama pembuat */
 .maker h3 {
   font-size: 1rem;
+  margin-top: 0; /* Hapus margin atas jika ada */
   margin-bottom: 4px;
   color: var(--text-color);
 }
 
+/* teks kecil (role, github link, etc) */
 .small-text {
   font-size: 0.85rem;
   color: var(--text-color-subtle);
+  line-height: 1.4; /* Sedikit spasi antar baris jika ada 2 baris */
 }
 
+/* Paragraf di dalam .maker */
+.maker p {
+    margin-bottom: 4px; /* Atur margin bawah default untuk p di dalam maker */
+}
+.maker p:last-child {
+    margin-bottom: 0; /* Hapus margin bawah untuk p terakhir */
+}
+
+
+/* penyesuaian layout 'tentang' di layar kecil */
 @media (max-width: 600px) {
+  /* buat tombol tab mengisi lebar */
   .about-tab-button {
     flex-grow: 1;
     text-align: center;
   }
+  /* kurangi padding */
   #about-header {
     padding: 15px;
   }
@@ -1098,24 +1249,31 @@ img.forecast-icon-small {
   }
 }
 
-/* Animations */
+/* ==================== */
+/*       animasi        */
+/* ==================== */
+/* kelas utilitas untuk animasi fade in */
 .animate-fade-in {
   animation: fadeIn 0.3s ease-out forwards;
 }
 
+/* kelas utilitas untuk animasi fade out */
 .animate-fade-out {
   animation: fadeOut 0.3s ease-in forwards;
 }
 
+/* kelas utilitas untuk animasi pop in (muncul dari bawah/kecil) */
 .animate-pop-in {
-  animation: popIn 0.4s ease-out forwards var(--delay, 0s);
-  opacity: 0;
+  animation: popIn 0.4s ease-out forwards var(--delay, 0s); /* gunakan variabel --delay jika ada */
+  opacity: 0; /* mulai dari transparan */
 }
 
+/* kelas utilitas untuk animasi pop out (kebalikan pop in) */
 .animate-pop-out {
   animation: popOut 0.3s ease-in forwards;
 }
 
+/* definisi keyframes animasi */
 @keyframes fadeIn {
   from { opacity: 0; }
   to { opacity: 1; }
@@ -1136,7 +1294,10 @@ img.forecast-icon-small {
   to { transform: scale(0.95); opacity: 0; }
 }
 
-/* Base hidden state */
+/* ==================== */
+/*     state dasar      */
+/* ==================== */
+/* kelas utilitas untuk menyembunyikan elemen */
 .hidden {
   display: none;
 }

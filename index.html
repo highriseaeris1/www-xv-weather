@@ -3,37 +3,47 @@
 <head>
   <meta charset="UTF-8" />
   <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <!-- meta tag viewport untuk desain responsif -->
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  
-  <!-- Prevent indexing by search engines -->
+
+  <!-- mencegah mesin pencari mengindeks halaman ini -->
   <meta name="robots" content="noindex, nofollow">
-  
-  <!-- Privacy and security -->
-  <meta name="referrer" content="no-referrer">
-  <meta http-equiv="X-Content-Type-Options" content="nosniff">
-  <meta http-equiv="Permissions-Policy" content="geolocation=(), microphone=(), camera=()">
-  <meta name="format-detection" content="telephone=no">
-  
-  <!-- Content Security Policy: adjust as needed -->
+
+  <!-- pengaturan privasi dan keamanan -->
+  <meta name="referrer" content="no-referrer"> <!-- mencegah pengiriman header referrer -->
+  <meta http-equiv="X-Content-Type-Options" content="nosniff"> <!-- mencegah browser menebak tipe konten -->
+  <meta http-equiv="Permissions-Policy" content="geolocation=(), microphone=(), camera=()"> <!-- membatasi izin api browser -->
+  <meta name="format-detection" content="telephone=no"> <!-- menonaktifkan deteksi otomatis nomor telepon -->
+
+  <!-- content security policy (csp): membatasi sumber daya yang dapat dimuat -->
   <meta http-equiv="Content-Security-Policy" content="
-    default-src 'self';
-    script-src 'self' https://fonts.googleapis.com;
-    style-src 'self' 'unsafe-inline' https://fonts.googleapis.com;
-    font-src 'self' https://fonts.gstatic.com;
-    object-src 'none';
-    base-uri 'self';
-    form-action 'self';
-    frame-ancestors 'none';
-    upgrade-insecure-requests">
-  
-  <!-- Description for link embeds -->
+  default-src 'self' https: data:;                   /* izinkan dari origin sendiri, HTTPS, dan data URI */
+  script-src  'self' https://fonts.googleapis.com https://ajax.googleapis.com https://www.google-analytics.com 'unsafe-inline';  
+                                                    /* izinkan script dari origin sendiri, Google Fonts, Google API, Google Analytics, dan script inline */
+  style-src   'self' 'unsafe-inline' https://fonts.googleapis.com;  
+                                                    /* izinkan style dari origin sendiri, style inline, dan Google Fonts CSS */
+  font-src    'self' https://fonts.gstatic.com data:;  
+                                                    /* izinkan font dari origin sendiri, Google Fonts, dan data URI */
+  img-src     'self' https: data:;                  /* izinkan gambar dari origin sendiri, HTTPS, dan data URI */
+  connect-src 'self' https:;                        /* izinkan koneksi (XHR/fetch/WebSocket) ke origin sendiri dan HTTPS */
+  frame-src   'self' https://www.youtube.com https://www.google.com/recaptcha/;  
+                                                    /* izinkan sematan (embed) dari YouTube dan Google reCAPTCHA */
+  object-src  'none';                               /* larang penggunaan <object>, <embed>, <applet> */
+  base-uri    'self';                               /* batasi tag <base> hanya ke origin sendiri */
+  form-action 'self';                               /* batasi pengiriman form hanya ke origin sendiri */
+  frame-ancestors 'none';                           /* cegah halaman ini ditampilkan dalam <frame>/<iframe> oleh situs lain */
+  upgrade-insecure-requests;                        /* secara otomatis ubah permintaan HTTP menjadi HTTPS */
+">
+
+  <!-- deskripsi untuk preview link (misalnya di media sosial) -->
   <meta name="description" content="Simple weather app powered by OpenWeatherMap and Gemini API">
   <meta property="og:description" content="Simple weather app powered by OpenWeatherMap and Gemini API">
   <meta name="twitter:description" content="Simple weather app powered by OpenWeatherMap and Gemini API">
-  
+
+  <!-- judul halaman -->
   <title>Xv Weather</title>
-  
-  <!-- Google Sans -->
+
+  <!-- Google Sans font -->
   <link
     rel="stylesheet"
     href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500&display=swap"
@@ -43,52 +53,72 @@
     rel="stylesheet"
     href="https://fonts.googleapis.com/icon?family=Material+Icons"
   />
+  <!-- favicon (ikon tab browser) - akan diubah secara dinamis oleh js -->
   <link rel="icon" href="favicon.ico" id="dynamic-favicon" />
-  
-  <!-- Theme Stylesheets -->
+
+  <!-- stylesheet tema -->
+  <!-- style-base.css sekarang diimpor di dalam file tema terang/gelap -->
   <link rel="stylesheet" href="css/style-light.css" id="light-theme-style" />
   <link rel="stylesheet" href="css/style-dark.css" id="dark-theme-style" disabled />
-  
-  <!-- Base Stylesheet (Loaded last to potentially override themes if needed, though variables are preferred) -->
-  <!-- style-base.css is imported within light/dark files now -->
+
 </head>
 <body>
 
-  <!-- NAVIGATION BAR -->
+  <!-- ==================== -->
+  <!--    NAVIGATION BAR    -->
+  <!-- ==================== -->
   <nav>
+    <!-- bagian kiri navbar -->
     <div id="nav-left">
+      <!-- tombol untuk membuka/menutup sidebar -->
       <button id="nav-sidebar-toggle" class="nav-link icon-button" aria-label="Toggle Sidebar">
         <i class="material-icons">menu</i>
       </button>
+      <!-- judul aplikasi (bisa diklik untuk kembali ke landing) -->
       <span id="nav-title" class="nav-link">Xv Weather</span>
     </div>
+    <!-- bagian kanan navbar -->
     <div id="nav-right">
+      <!-- tombol untuk mengganti tema (light/dark/auto) -->
       <button id="theme-toggle" class="nav-link icon-button" aria-label="Toggle Theme">
-        <!-- Icon set by JS -->
+        <!-- ikon diatur oleh javascript -->
         <i class="material-icons">brightness_auto</i>
       </button>
+      <!-- tombol untuk membuka jendela 'tentang' -->
       <button id="about-button" class="nav-link icon-button" aria-label="About">
         <i class="material-icons">info</i>
       </button>
     </div>
   </nav>
 
-  <!-- SIDEBAR -->
-  <aside id="sidebar" class="sidebar"> <!-- Start hidden via CSS transform -->
+  <!-- ==================== -->
+  <!--       SIDEBAR        -->
+  <!-- ==================== -->
+  <!-- awalnya tersembunyi di luar layar (via css transform) -->
+  <aside id="sidebar" class="sidebar">
     <div id="sidebar-content">
       <h2>Riwayat Pencarian</h2>
       <p class="search-history-instruction">Klik untuk membuka, klik kanan/long-press untuk menghapus.</p>
+      <!-- daftar riwayat pencarian (diisi oleh js) -->
       <ul id="search-history"></ul>
     </div>
   </aside>
 
-  <!-- LANDING SECTION -->
+  <!-- ==================== -->
+  <!--   LANDING SECTION    -->
+  <!-- ==================== -->
+  <!-- bagian awal yang terlihat saat aplikasi dibuka -->
+  <!-- class 'active' menandakan bagian ini terlihat -->
+  <!-- class 'animate-fade-in' untuk animasi masuk -->
   <section id="landing" class="active animate-fade-in">
     <div id="landing-container">
+      <!-- konten utama landing -->
       <div id="landing-content">
         <img src="assets/cloud.png" alt="Weather Cloud" class="cloud-logo" />
+        <!-- salam pembuka (diisi oleh js) -->
         <h1 id="landing-greeting">Selamat,</h1>
         <p>Ingin tau cuaca hari ini?</p>
+        <!-- kontainer input pencarian -->
         <div class="search-container landing-search-container">
           <input
             type="text"
@@ -96,14 +126,17 @@
             placeholder="Masukkan nama kota..."
             aria-label="City Search Input"
           />
+          <!-- tombol cari -->
           <button id="landing-search-button" class="search-button icon-button" aria-label="Search City">
             <i class="material-icons">search</i>
           </button>
+          <!-- tombol lokasi otomatis -->
           <button id="landing-locate-button" class="locate-button icon-button" aria-label="Locate Me">
             <i class="material-icons">location_on</i>
           </button>
         </div>
       </div>
+      <!-- bagian 'powered by' -->
       <div id="landing-powered-by">
         <div class="powered-by">
           <p>Powered by</p>
@@ -116,9 +149,13 @@
     </div>
   </section>
 
-  <!-- DASHBOARD SECTION -->
-  <section id="dashboard" class="hidden"> <!-- Start hidden -->
-    <!-- Search bar di dashboard (atas - hanya mobile) -->
+  <!-- ==================== -->
+  <!--  DASHBOARD SECTION   -->
+  <!-- ==================== -->
+  <!-- bagian utama setelah pencarian atau lokasi ditemukan -->
+  <!-- class 'hidden' menandakan bagian ini awalnya tersembunyi -->
+  <section id="dashboard" class="hidden">
+    <!-- search bar di atas (hanya tampil di mobile) -->
     <div id="dash-search-bar-top" class="mobile-only">
       <div class="search-container dash-search-top-container">
         <input
@@ -135,66 +172,81 @@
         </button>
       </div>
     </div>
+
+    <!-- kontainer utama untuk semua kartu di dashboard -->
     <div id="dashboard-content">
-      <!-- Main Card -->
+
+      <!-- kartu cuaca utama (besar) -->
+      <!-- animate-pop-in: animasi muncul -->
+      <!-- --delay: menunda animasi agar muncul berurutan -->
       <div class="weather-card big-card animate-pop-in" id="main-weather-card" style="--delay: 0.1s;">
-        <h2 class="main-greeting">Selamat Siang</h2>
-        <h3 class="main-location">Cuaca di --</h3>
+        <h2 class="main-greeting">Selamat Siang</h2> <!-- diisi js -->
+        <h3 class="main-location">Cuaca di --</h3> <!-- diisi js -->
         <div class="main-temp-row">
+          <!-- ikon cuaca utama (animasi) -->
           <span class="main-temp-icon"><img src="assets/static/cloudy.svg" alt="Weather Icon" class="weather-icon-main"></span>
-          <span class="main-temp">--°C</span>
+          <!-- suhu utama -->
+          <span class="main-temp">--°C</span> <!-- diisi js -->
         </div>
-        <p class="feels-minmax">Terasa seperti: --°C</p>
-        <p class="feels-minmax">Rendah --°C, Tinggi --°C</p>
+        <!-- info tambahan (terasa seperti, min/max) -->
+        <p class="feels-minmax">Terasa seperti: --°C</p> <!-- diisi js -->
+        <p class="feels-minmax">Rendah --°C, Tinggi --°C</p> <!-- diisi js -->
       </div>
 
-      <!-- Forecast 3-jam -->
+      <!-- kartu prakiraan 3 jam dan detail tambahan -->
       <div class="weather-card animate-pop-in" id="forecast-3jam" style="--delay: 0.2s;">
         <div class="forecast-data-header">
           <h4 class="header-left">Perkiraan 3-jam</h4>
           <h4 class="header-right">Detail Tambahan</h4>
         </div>
         <div class="forecast-data-content">
+          <!-- blok kiri untuk prakiraan per 3 jam -->
           <div class="forecast-block">
-            <p>Memuat...</p>
+            <p>Memuat...</p> <!-- diisi js -->
           </div>
+          <!-- blok kanan untuk detail (angin, lembab, dll) -->
           <div class="data-block">
-            <p>Memuat...</p>
+            <p>Memuat...</p> <!-- diisi js -->
           </div>
         </div>
       </div>
 
-      <!-- AI Summary -->
+      <!-- kartu ringkasan cuaca dari ai -->
       <div class="weather-card animate-pop-in" id="ai-summary" style="--delay: 0.3s;">
         <h3>AI Summary ✦</h3>
-        <p>Memuat ringkasan AI...</p>
+        <p>Memuat ringkasan AI...</p> <!-- diisi js -->
       </div>
 
-      <!-- 5-day forecast -->
+      <!-- baris untuk kartu prakiraan 5 hari -->
       <div id="forecast-row" class="animate-pop-in" style="--delay: 0.4s;">
+        <!-- kartu prakiraan hari ini (index 0) -->
         <div class="weather-card clickable small-forecast selected" id="forecast-hari-ini" data-day="0">
           <h3>Hari Ini</h3>
-          <div id="forecast-hari-ini-text" class="forecast-card-content"><p>Memuat...</p></div>
+          <div id="forecast-hari-ini-text" class="forecast-card-content"><p>Memuat...</p></div> <!-- diisi js -->
         </div>
+        <!-- kartu prakiraan besok (index 1) -->
         <div class="weather-card clickable small-forecast" id="forecast-besok" data-day="1">
           <h3>Besok</h3>
-          <div id="forecast-besok-text" class="forecast-card-content"><p>Memuat...</p></div>
+          <div id="forecast-besok-text" class="forecast-card-content"><p>Memuat...</p></div> <!-- diisi js -->
         </div>
+        <!-- kartu prakiraan hari ke-3 (index 2) -->
         <div class="weather-card clickable small-forecast" id="forecast-lainnya-1" data-day="2">
-          <h3 class="day-dynamic">Hari ke-3</h3>
-          <div id="forecast-lainnya-1-text" class="forecast-card-content"><p>Memuat...</p></div>
+          <h3 class="day-dynamic">Hari ke-3</h3> <!-- diisi js -->
+          <div id="forecast-lainnya-1-text" class="forecast-card-content"><p>Memuat...</p></div> <!-- diisi js -->
         </div>
+        <!-- kartu prakiraan hari ke-4 (index 3) -->
         <div class="weather-card clickable small-forecast" id="forecast-lainnya-2" data-day="3">
-          <h3 class="day-dynamic">Hari ke-4</h3>
-          <div id="forecast-lainnya-2-text" class="forecast-card-content"><p>Memuat...</p></div>
+          <h3 class="day-dynamic">Hari ke-4</h3> <!-- diisi js -->
+          <div id="forecast-lainnya-2-text" class="forecast-card-content"><p>Memuat...</p></div> <!-- diisi js -->
         </div>
+        <!-- kartu prakiraan hari ke-5 (index 4) -->
         <div class="weather-card clickable small-forecast" id="forecast-lainnya-3" data-day="4">
-          <h3 class="day-dynamic">Hari ke-5</h3>
-          <div id="forecast-lainnya-3-text" class="forecast-card-content"><p>Memuat...</p></div>
+          <h3 class="day-dynamic">Hari ke-5</h3> <!-- diisi js -->
+          <div id="forecast-lainnya-3-text" class="forecast-card-content"><p>Memuat...</p></div> <!-- diisi js -->
         </div>
       </div>
 
-      <!-- Search bar di dashboard (bawah - non-mobile) -->
+      <!-- search bar di bawah (hanya tampil di desktop/non-mobile) -->
       <div id="dash-search-bar-bottom" class="desktop-only animate-pop-in" style="--delay: 0.5s;">
         <div class="search-container extended-search-container dash-search-bottom-container">
           <input
@@ -213,10 +265,12 @@
         </div>
       </div>
 
-      <!-- Fakta Cuaca Section -->
+      <!-- bagian fakta cuaca -->
       <div id="weather-facts" class="animate-pop-in" style="--delay: 0.6s;">
         <h3>Fakta Cuaca</h3>
-        <p id="coordinates-display">Koordinat: --, --</p>
+        <!-- menampilkan koordinat lokasi saat ini -->
+        <p id="coordinates-display">Koordinat: --, --</p> <!-- diisi js -->
+        <!-- tombol navigasi fakta (sebelumnya/berikutnya) -->
         <div id="fact-controls">
           <button id="fact-prev" class="fact-button icon-button" aria-label="Previous Fact" disabled>
             <i class="material-icons">chevron_left</i>
@@ -225,58 +279,76 @@
             <i class="material-icons">chevron_right</i>
           </button>
         </div>
+        <!-- kontainer untuk kartu-kartu fakta -->
         <div id="fact-container">
           <div id="fact-cards">
-            <!-- Fact cards will be dynamically loaded here -->
+            <!-- kartu fakta akan dimuat secara dinamis oleh js -->
             <div class="fact-card">Memuat fakta...</div>
             <div class="fact-card">Memuat fakta...</div>
             <div class="fact-card">Memuat fakta...</div>
           </div>
         </div>
       </div>
-    </div> <!-- End #dashboard-content -->
-    <div style="height: 30px;"></div> <!-- Spacer -->
+    </div> <!-- akhir #dashboard-content -->
+    <!-- spacer di bagian bawah untuk memberi ruang -->
+    <div style="height: 30px;"></div>
   </section>
 
-  <!-- FLOATING NOTIFICATION / LOADING OVERLAY -->
-  <div id="overlay-container" class="overlay-container hidden"> <!-- Start hidden -->
-    <div class="overlay-backdrop"></div> <!-- Blurred background -->
+  <!-- ============================= -->
+  <!-- OVERLAY (NOTIFIKASI/LOADING)  -->
+  <!-- ============================= -->
+  <!-- kontainer utama untuk semua overlay, awalnya tersembunyi -->
+  <div id="overlay-container" class="overlay-container hidden">
+    <!-- latar belakang blur -->
+    <div class="overlay-backdrop"></div>
 
-    <!-- NOTIFICATION WINDOW -->
-    <div id="notification-window" class="overlay-window hidden"> <!-- Start hidden -->
+    <!-- jendela notifikasi -->
+    <div id="notification-window" class="overlay-window hidden">
       <i class="material-icons notification-icon">info_outline</i>
+      <!-- pesan notifikasi (diisi js) -->
       <p id="notification-message" class="overlay-message"></p>
       <button id="notification-button-ok" class="overlay-button">Oke</button>
     </div>
 
-    <!-- LOADING WINDOW -->
-    <div id="loading-window" class="overlay-window hidden"> <!-- Start hidden -->
+    <!-- jendela loading -->
+    <div id="loading-window" class="overlay-window hidden">
+      <!-- ikon spinner loading -->
       <div class="loading-spinner"></div>
+      <!-- pesan loading (diisi js) -->
       <p id="loading-message" class="overlay-message">Mendapatkan lokasi...</p>
-      <!-- No OK button for loading -->
+      <!-- tidak ada tombol ok untuk loading -->
     </div>
   </div>
 
-  <!-- ABOUT WINDOW -->
-  <div id="about-overlay" class="overlay-container hidden"> <!-- Start hidden -->
-    <div class="overlay-backdrop"></div> <!-- Blurred background -->
-    <div id="about-window" class="overlay-window about-window"> <!-- Animation handled by container -->
+  <!-- ==================== -->
+  <!--   JENDELA 'TENTANG'  -->
+  <!-- ==================== -->
+  <!-- overlay khusus untuk jendela 'tentang' -->
+  <div id="about-overlay" class="overlay-container hidden">
+    <div class="overlay-backdrop"></div>
+    <!-- jendela 'tentang' -->
+    <div id="about-window" class="overlay-window about-window">
+      <!-- tombol tutup -->
       <button id="about-close" class="about-close icon-button" aria-label="Close About Window">
         <i class="material-icons">close</i>
       </button>
+      <!-- header jendela 'tentang' -->
       <div id="about-header">
         <h2>Tentang</h2>
+        <!-- kontainer untuk tab (tentang, pembuat, readme) -->
         <div id="about-tabs">
-          <!-- Tabs will be generated here -->
+          <!-- tab akan digenerate oleh js -->
         </div>
       </div>
+      <!-- area konten tab -->
       <div id="about-content-area">
-        <!-- Content will be loaded here -->
+        <!-- konten akan dimuat secara dinamis oleh js -->
         <div class="loading-spinner-small"></div><p>Memuat...</p>
       </div>
     </div>
   </div>
 
+  <!-- memuat file javascript utama -->
   <script src="js/script.js"></script>
 </body>
 </html>

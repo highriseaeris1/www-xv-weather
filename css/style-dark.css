@@ -1,79 +1,92 @@
-/* style-dark.css */
+/* mengimpor gaya dasar */
 @import url('style-base.css');
 
+/* mendefinisikan variabel css untuk tema gelap */
 :root {
-  /* --- Dark Mode Colors --- */
-  --bg-color: #1f1f1f;
-  --text-color: #e8eaed;
-  --text-color-secondary: #bdc1c6;
-  --text-color-subtle: #9aa0a6;
+  /* --- warna tema gelap --- */
+  --bg-color: #1f1f1f; /* latar belakang abu-abu sangat gelap */
+  --text-color: #e8eaed; /* teks putih keabuan */
+  --text-color-secondary: #bdc1c6; /* teks abu-abu terang */
+  --text-color-subtle: #9aa0a6; /* teks abu-abu lebih redup */
 
-  --nav-bg: #282828;
-  --nav-border-color: #3c4043;
+  --nav-bg: #282828; /* latar navbar abu-abu gelap */
+  --nav-border-color: #3c4043; /* border abu-abu redup */
 
-  --card-bg: #282828;
-  --card-border-color: #3c4043;
-  --card-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.3), 0 1px 3px 1px rgba(0, 0, 0, 0.15);
-  --card-hover-bg: #313131;
-  --card-selected-bg: #3c4f6f;
-  --card-selected-border-color: #5c7ab8;
+  --card-bg: #282828; /* latar kartu abu-abu gelap */
+  --card-border-color: #3c4043; /* border kartu abu-abu redup */
+  --card-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.3), 0 1px 3px 1px rgba(0, 0, 0, 0.15); /* bayangan kartu (lebih gelap) */
+  --card-hover-bg: #313131; /* latar kartu saat hover */
+  --card-selected-bg: #3c4f6f; /* latar kartu terpilih (biru gelap keabuan) */
+  --card-selected-border-color: #5c7ab8; /* border kartu terpilih (biru redup) */
 
-  --input-bg: #282828;
-  --input-border-color: #5f6368;
-  --input-focus-border-color: #8ab4f8;
-  --placeholder-color: #9aa0a6;
+  --input-bg: #282828; /* latar input abu-abu gelap */
+  --input-border-color: #5f6368; /* border input abu-abu */
+  --input-focus-border-color: #8ab4f8; /* border input saat fokus (biru muda google dark) */
+  --placeholder-color: #9aa0a6; /* warna placeholder */
 
-  --button-bg: #303030;
-  --button-hover-bg: #3a3a3a;
-  --button-text-color: var(--text-color);
+  --button-bg: #303030; /* latar tombol default */
+  --button-hover-bg: #3a3a3a; /* latar tombol saat hover */
+  --button-text-color: var(--text-color); /* warna teks tombol */
 
-  --icon-button-hover-bg: rgba(232, 234, 237, 0.08);
-  --icon-button-active-bg: rgba(232, 234, 237, 0.12);
+  --icon-button-hover-bg: rgba(232, 234, 237, 0.08); /* latar tombol ikon saat hover (putih transparan) */
+  --icon-button-active-bg: rgba(232, 234, 237, 0.12); /* latar tombol ikon saat aktif (lebih terang) */
 
-  --scrollbar-color: rgba(255, 255, 255, 0.2);
-  --scrollbar-thumb-color: rgba(255, 255, 255, 0.4);
+  --scrollbar-color: rgba(255, 255, 255, 0.2); /* warna track scrollbar saat hover thumb */
+  --scrollbar-thumb-color: rgba(255, 255, 255, 0.4); /* warna thumb scrollbar (putih transparan) */
 
-  --overlay-backdrop-bg: rgba(31, 31, 31, 0.7);
-  --overlay-window-bg: #282828;
-  --overlay-window-shadow: 0 8px 10px 1px rgba(0,0,0,0.3), 0 3px 14px 2px rgba(0,0,0,0.25), 0 5px 5px -3px rgba(0,0,0,0.4);
-  --overlay-border-color: #3c4043;
-  --overlay-button-bg: #3c4f6f;
-  --overlay-button-hover-bg: #4a5c7a;
+  --overlay-backdrop-bg: rgba(31, 31, 31, 0.7); /* latar backdrop overlay (abu gelap transparan) */
+  --overlay-window-bg: #282828; /* latar jendela overlay */
+  --overlay-window-shadow: 0 8px 10px 1px rgba(0,0,0,0.3), 0 3px 14px 2px rgba(0,0,0,0.25), 0 5px 5px -3px rgba(0,0,0,0.4); /* bayangan jendela overlay (lebih jelas) */
+  --overlay-border-color: #3c4043; /* border jendela overlay */
+  --overlay-button-bg: #3c4f6f; /* latar tombol overlay (biru gelap keabuan) */
+  --overlay-button-hover-bg: #4a5c7a; /* latar tombol overlay saat hover (biru lebih terang) */
 
-  --link-color: #8ab4f8;
+  --link-color: #8ab4f8; /* warna tautan (biru muda google dark) */
 
-  --sidebar-bg: var(--nav-bg);
-  --sidebar-border-color: var(--nav-border-color);
-  --sidebar-item-hover-bg: #3a3a3a;
+  --sidebar-bg: var(--nav-bg); /* latar sidebar sama dengan navbar */
+  --sidebar-border-color: var(--nav-border-color); /* border sidebar sama dengan navbar */
+  --sidebar-item-hover-bg: #3a3a3a; /* latar item sidebar saat hover */
 
-  --about-tab-hover-bg: #3a3a3a;
-  --about-tab-active-bg: transparent;
-  --about-tab-active-border: #8ab4f8;
+  --about-tab-hover-bg: #3a3a3a; /* latar tab 'tentang' saat hover */
+  --about-tab-active-bg: transparent; /* latar tab 'tentang' aktif transparan */
+  --about-tab-active-border: #8ab4f8; /* warna border bawah tab 'tentang' aktif */
 
-  --fact-card-bg: #303030;
-  --fact-card-border-color: #44484b;
+  --fact-card-bg: #303030; /* latar kartu fakta */
+  --fact-card-border-color: #44484b; /* border kartu fakta */
 
+  /* filter logo untuk tema gelap (sedikit mencerahkan, mengurangi saturasi) */
   --logo-filter: brightness(0.8) saturate(0.5);
 }
 
-/* Specific dark mode overrides */
+/* =================================== */
+/* override gaya spesifik tema gelap  */
+/* =================================== */
+
+/* memberi tahu browser bahwa skema warna halaman adalah gelap */
+/* ini dapat memengaruhi tampilan default elemen ui browser (seperti scrollbar, form control) */
 body { color-scheme: dark; }
 
+/* gaya kartu cuaca yang terpilih */
 .weather-card.selected {
-  border-color: var(--card-selected-border-color);
-   box-shadow: 0 0 0 1px var(--card-selected-border-color);
+  border-color: var(--card-selected-border-color); /* gunakan border warna terpilih */
+   /* tambahkan efek glow biru tipis */
+  box-shadow: 0 0 0 1px var(--card-selected-border-color);
 }
 
+/* gaya tombol tab 'tentang' yang aktif */
 .about-tab-button.active {
-    color: var(--link-color);
-    border-bottom-color: var(--about-tab-active-border);
+    color: var(--link-color); /* gunakan warna link */
+    border-bottom-color: var(--about-tab-active-border); /* gunakan warna border aktif */
 }
 
+/* gaya blok kode <pre> di bagian 'tentang' */
 .about-section pre {
-  background-color: #202020;
-  color: #bdc1c6;
-  border: 1px solid #3c4043;
+  background-color: #202020; /* latar abu-abu sangat gelap */
+  color: #bdc1c6; /* warna teks abu-abu terang */
+  border: 1px solid #3c4043; /* border abu-abu redup */
 }
 
+/* filter logo spesifik di landing page tema gelap */
+/* hapus filter default untuk logo gemini dan openweathermap agar terlihat jelas */
 #landing-powered-by .logo-container img[alt="Google Gemini"] { filter: none; }
 #landing-powered-by .logo-container img[alt="OpenWeatherMap"] { filter: none; }
